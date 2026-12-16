@@ -41,7 +41,7 @@ struct TeamsOrderTip: Tip{
 
 /// Apresenta o menu de ``Partida`` que ordena os jogos e filtra a lista por time.
 struct PartidasOrderFilterTip: Tip{
-    var title: Text = Text("Ordenar e filtras partidas")
+    var title: Text = Text("Ordenar e filtrar partidas")
     var message: Text? = Text("Toque no botão para ordenar e filtrar os times")
     var image: Image? = Image(systemName: "line.3.horizontal.decrease")
     
@@ -64,7 +64,7 @@ struct PartidasButtonTip: Tip{
 /// Explica como alternar entre jogos futuros e encerrados no seletor de ``Partida``.
 struct PartidasPickerStatusTip:Tip{
     var title: Text = Text("Filtrar Status")
-    var message: Text? = Text("Aqui você vê as partidas que irão acontecer e as que ja aconteceram")
+    var message: Text? = Text("Aqui você vê as partidas que irão acontecer e as que já aconteceram")
     var image: Image? = Image(systemName: "flag.pattern.checkered")
     
     var options: [any TipOption] {
@@ -74,7 +74,7 @@ struct PartidasPickerStatusTip:Tip{
 
 /// Apresenta os controles de ordenação e filtragem da tabela de ``AthleteView``.
 struct AtletasOrderFilterTip: Tip{
-    var title: Text = Text("Ordenar e filtras atletas")
+    var title: Text = Text("Ordenar e filtrar atletas")
     var message: Text? = Text("Toque no botão para ordenar e filtrar os atletas")
     var image: Image? = Image(systemName: "line.3.horizontal.decrease")
     
