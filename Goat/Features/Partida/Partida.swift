@@ -281,6 +281,7 @@ struct Partida: View {
                         .padding(.bottom, isIpadLayout ? 16 : 8)
                     }
                 }
+                .scrollDismissesKeyboard(.interactively)
                 .padding(.horizontal, isIpadLayout ? 32 : 16)
             }
             .onChange(of: teams.map(\.persistentModelID), initial: true) { _, ids in

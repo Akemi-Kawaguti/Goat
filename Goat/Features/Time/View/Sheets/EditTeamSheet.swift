@@ -139,6 +139,7 @@ struct EditTeamSheet: View {
             guard let selectedPhoto else { return }
             await viewModel.loadPhoto(from: selectedPhoto)
         }
+        .scrollDismissesKeyboard(.interactively)
     }
 
     /// Organiza o título acima do controle de entrada, alinhado à esquerda.
