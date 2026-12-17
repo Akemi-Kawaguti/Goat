@@ -188,14 +188,17 @@ struct Partida: View {
                     if results.isEmpty {
                         Spacer()
                         if !searchQuery.isEmpty {
-                            CardMatchNotExist(
-                                cardTitle: "Nenhuma partida encontrada",
-                                cardDescription: "Não encontramos partidas para “\(searchQuery)” com os filtros atuais. Tente outro nome de time, adversário ou campeonato.",
-                                cardButtonName: "Limpar busca",
-                                cardIcon: "magnifyingglass",
-                                buttonIcon: "xmark",
-                                action: { searchText = "" }
-                            )
+                            ScrollView {
+                                CardMatchNotExist(
+                                    cardTitle: "Nenhuma partida encontrada",
+                                    cardDescription: "Não encontramos partidas para “\(searchQuery)” com os filtros atuais. Tente outro nome de time, adversário ou campeonato.",
+                                    cardButtonName: "Limpar busca",
+                                    cardIcon: "magnifyingglass",
+                                    buttonIcon: "xmark",
+                                    action: { searchText = "" }
+                                )
+                            }
+                            .scrollIndicators(.hidden)
                         } else if selection == .future {
                             CardMatchNotExist(
                                 cardTitle: "Nenhuma partida futura",
@@ -281,6 +284,7 @@ struct Partida: View {
                         .padding(.bottom, isIpadLayout ? 16 : 8)
                     }
                 }
+                .ignoresSafeArea(.keyboard, edges: !searchQuery.isEmpty ? [.all] : [])
                 .scrollDismissesKeyboard(.interactively)
                 .padding(.horizontal, isIpadLayout ? 32 : 16)
             }
