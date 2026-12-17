@@ -124,6 +124,7 @@ struct CriarPartida: View {
                         HStack {
                             DatePicker("Data", selection: $selectedDate, displayedComponents: .date)
                                 .labelsHidden()
+                                .environment(\.locale, Locale(identifier: "pt-BR"))
                             Spacer()
                         }
                     }

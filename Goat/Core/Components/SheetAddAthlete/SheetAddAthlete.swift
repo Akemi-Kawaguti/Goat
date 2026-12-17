@@ -99,6 +99,7 @@ struct SheetAddAthlete: View {
                                 displayedComponents: .date
                             )
                             .labelsHidden()
+                            .environment(\.locale, Locale(identifier: "pt-BR"))
                         }
                     }
 
