@@ -199,6 +199,7 @@ struct SheetAddAthlete: View {
                 }
             }
         }
+        .scrollDismissesKeyboard(.interactively)
         .presentationBackground(Color.background)
         .task(id: selectedPhoto) {
             guard let selectedPhoto else { return }

@@ -228,6 +228,7 @@ struct CriarPartida: View {
             }
         }
         .presentationBackground(Color.background)
+        .scrollDismissesKeyboard(.interactively)
     }
 }
 
