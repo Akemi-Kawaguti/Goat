@@ -9,7 +9,7 @@ import SwiftUI
 
 /// Sistema tipográfico padronizado do aplicativo.
 ///
-/// `FontesApp` centraliza os estilos de fonte customizados utilizados na interface,
+/// `AppFonts` centraliza os estilos de fonte customizados utilizados na interface,
 /// combinando duas famílias tipográficas com suporte a *Dynamic Type* (`relativeTo:`):
 /// - **Special Gothic Condensed One**: títulos de impacto e indicadores numéricos de métricas.
 /// - **Special Gothic**: corpo de texto, rótulos, botões e células de tabelas estatísticas.
@@ -17,7 +17,7 @@ import SwiftUI
 /// ### Exemplo de uso
 /// ```swift
 /// Text("Placar Final")
-///     .font(FontesApp.title1)
+///     .font(AppFonts.title1)
 /// ```
 ///
 /// ## Topics
@@ -46,7 +46,7 @@ import SwiftUI
 /// - ``statisticalLabel``
 /// - ``tableHeader``
 /// - ``tableValue``
-enum FontesApp {
+enum AppFonts {
 
     // MARK: - Títulos (Special Gothic Condensed One)
 

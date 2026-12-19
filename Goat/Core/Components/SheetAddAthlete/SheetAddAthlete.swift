@@ -81,7 +81,7 @@ struct SheetAddAthlete: View {
                         }
 
                         Text(viewModel.athletePhoto == nil ? "Selecionar foto do atleta" : "Alterar foto do atleta")
-                            .font(FontesApp.callout)
+                            .font(AppFonts.callout)
                             
                     }
 
@@ -114,7 +114,7 @@ struct SheetAddAthlete: View {
 
                         if let shirtNumberError = viewModel.shirtNumberError {
                             Text(shirtNumberError)
-                                .font(FontesApp.caption)
+                                .font(AppFonts.caption)
                                 .foregroundStyle(.red)
                         }
                     }
@@ -141,20 +141,20 @@ struct SheetAddAthlete: View {
                     
                     field("Divisão") {
                         // filtra as divisões de acordo com a categoria selecionada
-                        let divisoesFiltradas = team.teamDivision.filter { division in
+                        let filteredDivision = team.teamDivision.filter { division in
                             guard let selectedCategory = viewModel.athleteCategory else {
                                 return false
                             }
                             return division.category == selectedCategory
                         }
 
-                        let isDivisionDisabled = preselectedDivision != nil || viewModel.athleteCategory == nil || divisoesFiltradas.isEmpty
+                        let isDivisionDisabled = preselectedDivision != nil || viewModel.athleteCategory == nil || filteredDivision.isEmpty
 
                         CustomPickerOptional(
-                            title: (viewModel.athleteCategory != nil && divisoesFiltradas.isEmpty)
+                            title: (viewModel.athleteCategory != nil && filteredDivision.isEmpty)
                                 ? "Nenhuma divisão nesta categoria"
                                 : "Selecione uma divisão",
-                            options: divisoesFiltradas,
+                            options: filteredDivision,
                             selection: $viewModel.athleteDivision,
                             label: { $0.name.rawValue }
                         )
@@ -235,7 +235,7 @@ struct SheetAddAthlete: View {
     ) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
-                .font(FontesApp.caption)
+                .font(AppFonts.caption)
                 .foregroundStyle(.secondary)
 
             content()

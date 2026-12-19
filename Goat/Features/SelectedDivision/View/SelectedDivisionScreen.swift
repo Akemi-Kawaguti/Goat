@@ -34,11 +34,11 @@ struct SelectedDivisionScreen: View {
     }
     
     /// Elenco da divisão, ordenado por nome ou número de camisa.
-    private var atletasExibidos: [Athlete] {
-        viewModel.atletasFiltradosEOrdenados(de: athletes, para: division)
+    private var displayedAthletes: [Athlete] {
+        viewModel.filteredAndSortedAthletes(of: athletes, to: division)
     }
     
-    @State private var mostrarAddAthleteSheet = false
+    @State private var ShowAddAthleteSheet = false
     
     private var athleteServices = AthleteServices()
     
@@ -60,17 +60,17 @@ struct SelectedDivisionScreen: View {
                     
                     HStack(alignment: .center) {
                         Text(division.name.rawValue)
-                            .font(isIPadLayout ? FontesApp.callout : FontesApp.subheadline)
+                            .font(isIPadLayout ? AppFonts.callout : AppFonts.subheadline)
                             .foregroundStyle(.textSecondary)
                             .lineLimit(1)
                             .minimumScaleFactor(0.85)
                         
                         Text("•")
-                            .font(FontesApp.title2)
+                            .font(AppFonts.title2)
                             .foregroundStyle(.secondary)
                         
                         Text(division.category.rawValue)
-                            .font(isIPadLayout ? FontesApp.callout : FontesApp.subheadline)
+                            .font(isIPadLayout ? AppFonts.callout : AppFonts.subheadline)
                             .foregroundStyle(.textSecondary)
                             .lineLimit(1)
                             .minimumScaleFactor(0.85)
@@ -79,29 +79,29 @@ struct SelectedDivisionScreen: View {
                 
                 HStack(spacing: 12) {
                     Text("Atletas")
-                        .font(isIPadLayout ? FontesApp.title2 : FontesApp.title3)
+                        .font(isIPadLayout ? AppFonts.title2 : AppFonts.title3)
                         .foregroundStyle(.textPrimary)
 
                     Spacer()
 
-                    if !atletasExibidos.isEmpty {
+                    if !displayedAthletes.isEmpty {
                         // Menu de Ordenação adaptado para Atletas
                         Menu {
                             Menu("Número da camisa") {
-                                Button(action: { viewModel.ordemSelecionada = .camisaMenor }) {
-                                    Label("Menor número", systemImage: viewModel.ordemSelecionada == .camisaMenor ? "checkmark" : "")
+                                Button(action: { viewModel.selectedOrder = .smallerShirt }) {
+                                    Label("Menor número", systemImage: viewModel.selectedOrder == .smallerShirt ? "checkmark" : "")
                                 }
-                                Button(action: { viewModel.ordemSelecionada = .camisaMaior }) {
-                                    Label("Maior número", systemImage: viewModel.ordemSelecionada == .camisaMaior ? "checkmark" : "")
+                                Button(action: { viewModel.selectedOrder = .largestShirt }) {
+                                    Label("Maior número", systemImage: viewModel.selectedOrder == .largestShirt ? "checkmark" : "")
                                 }
                             }
 
                             Menu("Ordem alfabética") {
-                                Button(action: { viewModel.ordemSelecionada = .alfabeticaAZ }) {
-                                    Label("De A a Z", systemImage: viewModel.ordemSelecionada == .alfabeticaAZ ? "checkmark" : "")
+                                Button(action: { viewModel.selectedOrder = .alphabeticalAZ }) {
+                                    Label("De A a Z", systemImage: viewModel.selectedOrder == .alphabeticalAZ ? "checkmark" : "")
                                 }
-                                Button(action: { viewModel.ordemSelecionada = .alfabeticaZA }) {
-                                    Label("De Z a A", systemImage: viewModel.ordemSelecionada == .alfabeticaZA ? "checkmark" : "")
+                                Button(action: { viewModel.selectedOrder = .alphabeticalZA }) {
+                                    Label("De Z a A", systemImage: viewModel.selectedOrder == .alphabeticalZA ? "checkmark" : "")
                                 }
                             }
                         } label: {
@@ -110,7 +110,7 @@ struct SelectedDivisionScreen: View {
                         .accessibilityLabel("Ordenar atletas")
 
                         ComponentButton(textButton: "Adicionar atleta") {
-                            mostrarAddAthleteSheet = true
+                            ShowAddAthleteSheet = true
                         }
                         .frame(
                             width: isIPadLayout ? 200 : 150,
@@ -120,7 +120,7 @@ struct SelectedDivisionScreen: View {
                 }
                 .padding(.horizontal, isIPadLayout ? 32 : 16)
                 
-                if atletasExibidos.isEmpty {
+                if displayedAthletes.isEmpty {
                     Spacer()
                     
                     CardMatchNotExist(
@@ -128,7 +128,7 @@ struct SelectedDivisionScreen: View {
                         cardDescription: "Clique no botão abaixo para adicionar um atleta a essa divisão",
                         cardButtonName: "Adicionar atleta",
                         action: {
-                            mostrarAddAthleteSheet = true
+                            ShowAddAthleteSheet = true
                         }
                     )
                     
@@ -136,9 +136,9 @@ struct SelectedDivisionScreen: View {
                     
                 } else {
                     List {
-                        ForEach(atletasExibidos) { atleta in
+                        ForEach(displayedAthletes) { athlete in
                             VStack(alignment: .leading, spacing: 10) {
-                                AthleteCard(athlete: atleta)
+                                AthleteCard(athlete: athlete)
                                 Divider()
                             }
                             .listRowInsets(EdgeInsets(top: 0, leading: isIPadLayout ? 32 : 16, bottom: 0, trailing: isIPadLayout ? 32 : 16))
@@ -147,14 +147,14 @@ struct SelectedDivisionScreen: View {
                             .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                                 Button(role: .destructive) {
                                     withAnimation {
-                                        athleteServices.deleteAthlete(of: atleta, context: context)
+                                        athleteServices.deleteAthlete(of: athlete, context: context)
                                     }
                                 } label: {
                                     Label("Excluir", systemImage: "trash")
                                 }
 
                                 Button {
-                                    athleteToEdit = atleta
+                                    athleteToEdit = athlete
                                 } label: {
                                     Label("Editar", systemImage: "pencil")
                                 }
@@ -172,7 +172,7 @@ struct SelectedDivisionScreen: View {
                     athleteEditing: athlete
                 )
             }
-            .sheet(isPresented: $mostrarAddAthleteSheet) {
+            .sheet(isPresented: $ShowAddAthleteSheet) {
                 SheetAddAthlete(
                     team: team,
                     preselectedDivision: division

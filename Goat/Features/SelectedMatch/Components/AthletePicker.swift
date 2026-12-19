@@ -119,7 +119,7 @@ struct AthletePicker: View{
                 }
                 .overlay(alignment: .bottomTrailing) {
                     Text("#\(athlete.shirtNumber)")
-                        .font(isIpadLayout ? FontesApp.subheadline : FontesApp.caption)
+                        .font(isIpadLayout ? AppFonts.subheadline : AppFonts.caption)
                         .fontWeight(.semibold)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)

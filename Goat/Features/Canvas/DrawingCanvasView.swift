@@ -20,8 +20,8 @@ struct DrawingCanvasView: View {
     
     /// Apresenta a dica de adição antes da dica de remoção, que exige uma peça em quadra.
     @State private var tips = TipGroup(.ordered) {
-        CanvasQuadraTip()
-        CanvasQuadraRemoverTip()
+        CanvasCourtTip()
+        CanvasCourtRemoveTip()
     }
     
     /// Instância subjacente do `PKCanvasView` para captura dos traços.
@@ -69,7 +69,7 @@ struct DrawingCanvasView: View {
                                 trashLocation: viewModel.trashMouthLocation,
                                 onHoverTrashChanged: viewModel.setTrashOpen,
                                 onDelete: {
-                                    (tips.currentTip as? CanvasQuadraRemoverTip)?.invalidate(reason: .actionPerformed)
+                                    (tips.currentTip as? CanvasCourtRemoveTip)?.invalidate(reason: .actionPerformed)
                                     viewModel.deleteToken(token)
                                 }
                             )
@@ -92,9 +92,9 @@ struct DrawingCanvasView: View {
                     }
                     BarAddToken { position in
                         viewModel.addToken(position)
-                        (tips.currentTip as? CanvasQuadraTip)?.invalidate(reason: .actionPerformed)
+                        (tips.currentTip as? CanvasCourtTip)?.invalidate(reason: .actionPerformed)
                     }
-                    .popoverTip(tips.currentTip as? CanvasQuadraTip, arrowEdge: .bottom)
+                    .popoverTip(tips.currentTip as? CanvasCourtTip, arrowEdge: .bottom)
 
                     if isIpadLayout {
                         Spacer()
@@ -102,7 +102,7 @@ struct DrawingCanvasView: View {
                     
                     Button {
                         if !viewModel.tokens.isEmpty {
-                            (tips.currentTip as? CanvasQuadraRemoverTip)?.invalidate(reason: .actionPerformed)
+                            (tips.currentTip as? CanvasCourtRemoveTip)?.invalidate(reason: .actionPerformed)
                         }
                         viewModel.clearTokens()
                     } label: {
@@ -117,7 +117,7 @@ struct DrawingCanvasView: View {
                     }
                     .glassEffect()
                     .popoverTip(
-                        viewModel.tokens.isEmpty ? nil : tips.currentTip as? CanvasQuadraRemoverTip,
+                        viewModel.tokens.isEmpty ? nil : tips.currentTip as? CanvasCourtRemoveTip,
                         arrowEdge: .bottom
                     )
                     .onGeometryChange(for: CGPoint.self) { proxy in

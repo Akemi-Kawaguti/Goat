@@ -6,7 +6,7 @@ Aplicativo de gestão esportiva para equipes de basquete, acompanhamento estatí
 
 Na abertura, ``MyApp`` configura o TipKit, cria o contêiner do SwiftData e exibe ``SplashView``. Quando a apresentação termina, ``ContentView`` abre as quatro abas de ``MainTabView``.
 
-Em **Times**, cada ``Team`` reúne divisões e atletas. Em **Partidas**, ``CriarPartida`` usa o time e a categoria escolhidos para limitar as opções de divisão. Durante o jogo, ``SelectedMatchView`` procura um registro de ``AthleteMatches`` para o atleta e a partida selecionados. Se o registro ainda não existe, a tela cria um com as estatísticas vazias.
+Em **Times**, cada ``Team`` reúne divisões e atletas. Em **Partidas**, ``CreateMatch`` usa o time e a categoria escolhidos para limitar as opções de divisão. Durante o jogo, ``SelectedMatchView`` procura um registro de ``AthleteMatches`` para o atleta e a partida selecionados. Se o registro ainda não existe, a tela cria um com as estatísticas vazias.
 
 Em **Atletas**, ``TableAthleteViewModel/calculateStatistics(athleteMatches:)`` calcula a média de cada fundamento por atleta. O divisor inclui todos os registros recebidos para aquele atleta, mesmo quando um fundamento está ausente em algum deles.
 
@@ -48,7 +48,7 @@ A aba **Quadro** e o atalho na tela da partida abrem ``DrawingCanvasView``. Os t
 
 ### Tipografia e componentes reutilizáveis
 
-- ``FontesApp``
+- ``AppFonts``
 - ``ComponentButton``
 - ``CustomPicker``
 - ``CustomPickerOptional``
@@ -81,12 +81,12 @@ A aba **Quadro** e o atalho na tela da partida abrem ``DrawingCanvasView``. Os t
 
 ### Partidas e Coleta de Estatísticas
 
-- ``Partida``
+- ``Match``
 - ``SearchBarView``
 - ``CardMatch``
 - ``returnDate(in:)``
 - ``CardMatchNotExist``
-- ``CriarPartida``
+- ``CreateMatch``
 - ``SelectedMatchView``
 - ``AthletePicker``
 - ``SkillSelector``
@@ -114,14 +114,14 @@ A aba **Quadro** e o atalho na tela da partida abrem ``DrawingCanvasView``. Os t
 
 - ``TeamsOrderTip``
 - ``TeamsButtonTip``
-- ``PartidasOrderFilterTip``
-- ``PartidasButtonTip``
-- ``PartidasPickerStatusTip``
+- ``MatchOrderFilterTip``
+- ``MatchButtonTip``
+- ``MatchPickerStatusTip``
 - ``CourtTip``
-- ``AtletasOrderFilterTip``
-- ``AtletasButtonTip``
-- ``CanvasQuadraTip``
-- ``CanvasQuadraRemoverTip``
+- ``AthletesOrderFilterTip``
+- ``AthletesButtonTip``
+- ``CanvasCourtTip``
+- ``CanvasCourtRemoveTip``
 
 ### Pré-visualizações e testes
 

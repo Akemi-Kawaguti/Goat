@@ -23,7 +23,7 @@ class Team {
     /// Lista de divisões cadastradas para este time.
     var teamDivision: [Division]
     /// Data e hora em que o time foi criado no sistema.
-    var dataCriacao: Date
+    var criationDate: Date
 
     /// A exclusão do time preserva as partidas e suas estatísticas.
     @Relationship(deleteRule: .nullify, inverse: \Matches.team)
@@ -48,6 +48,6 @@ class Team {
         self.teamPhoto = teamPhoto
         self.teamName = teamName
         self.teamDivision = teamDivision
-        self.dataCriacao = Date()
+        self.criationDate = Date()
     }
 }

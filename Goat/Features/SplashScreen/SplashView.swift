@@ -16,7 +16,7 @@ struct SplashView: View {
 
     /// Nome do vídeo para a aparência atual. A troca de aparência reinicia a reprodução.
     private var videoName: String {
-        colorScheme == .dark ? "goat_modo_escuro" : "goat_modo_claro"
+        colorScheme == .dark ? "goat_dark_mode" : "goat_light_mode"
     }
 
     var body: some View {

@@ -57,12 +57,12 @@ struct SelectTeamButton : View {
                             .foregroundStyle(Color.textSecondary)
                     }
                     Text(team.teamName)
-                        .font(FontesApp.body)
+                        .font(AppFonts.body)
                         .foregroundStyle(Color.textPrimary)
                         .lineLimit(1)
                 } else {
                     Text("Selecione o time")
-                        .font(FontesApp.body)
+                        .font(AppFonts.body)
                         .foregroundStyle(.textTertiary)
                         .lineLimit(1)
                 }

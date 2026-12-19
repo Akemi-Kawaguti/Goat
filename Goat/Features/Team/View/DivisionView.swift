@@ -63,7 +63,7 @@ struct DivisionView : View {
                         HStack {
                             
                             Text("Divisões")
-                                        .font(isIpadLayout ? FontesApp.title2 : FontesApp.title3)
+                                        .font(isIpadLayout ? AppFonts.title2 : AppFonts.title3)
                                         .foregroundStyle(.textPrimary)
                             
                             Spacer()

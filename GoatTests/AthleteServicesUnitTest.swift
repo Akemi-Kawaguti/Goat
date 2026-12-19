@@ -42,17 +42,17 @@ struct AthleteServicesUnitTest {
         )
 
         // 3. Assert: busca no contexto e verifica com contains + #expect
-        let atletas = try context.fetch(FetchDescriptor<Athlete>())
+        let athletes = try context.fetch(FetchDescriptor<Athlete>())
 
-        let atletaCriado = atletas.contains {
+        let createdAthlete = athletes.contains {
             $0.athleteName == "Zeca Brito" &&
             $0.shirtNumber == 23 &&
             $0.athletePosition == .shootingGuard &&
             $0.division.id == division.id
         }
 
-        #expect(atletas.count == 1)
-        #expect(atletaCriado)
+        #expect(athletes.count == 1)
+        #expect(createdAthlete)
     }
     @Test func `updateAthleteShirtNumber`()  throws {
         let container = try makeContainer()
@@ -72,9 +72,9 @@ struct AthleteServicesUnitTest {
             context: context
         )
         
-        let atletas = try context.fetch(FetchDescriptor<Athlete>())
+        let athletes = try context.fetch(FetchDescriptor<Athlete>())
 
-        let zeca = try #require(atletas.first { $0.athleteName == "Zeca Brito" })
+        let zeca = try #require(athletes.first { $0.athleteName == "Zeca Brito" })
         
         athleteServices.updateAthleteShirtNumber(of: zeca, newNumber: 21)
         
@@ -110,9 +110,9 @@ struct AthleteServicesUnitTest {
         // Garante que o SwiftData sincronize o relacionamento inverso `division.athlete`
         try context.save()
 
-        let atletas = try context.fetch(FetchDescriptor<Athlete>())
-        let zeca = try #require(atletas.first { $0.athleteName == "Zeca Brito" })
-        let jaque = try #require(atletas.first { $0.athleteName == "Jaque Fonseca" })
+        let athletes = try context.fetch(FetchDescriptor<Athlete>())
+        let zeca = try #require(athletes.first { $0.athleteName == "Zeca Brito" })
+        let jaque = try #require(athletes.first { $0.athleteName == "Jaque Fonseca" })
 
         // 2. Act: tenta atribuir ao Zeca o número 12 (já usado pela Jaque na mesma divisão)
         athleteServices.updateAthleteShirtNumber(of: zeca, newNumber: 12)
@@ -154,9 +154,9 @@ struct AthleteServicesUnitTest {
         // Garante que o SwiftData sincronize o relacionamento inverso `division.athlete`
         try context.save()
 
-        let atletas = try context.fetch(FetchDescriptor<Athlete>())
-        let zeca = try #require(atletas.first { $0.athleteName == "Zeca Brito" })
-        let jaque = try #require(atletas.first { $0.athleteName == "Jaque Fonseca" })
+        let athletes = try context.fetch(FetchDescriptor<Athlete>())
+        let zeca = try #require(athletes.first { $0.athleteName == "Zeca Brito" })
+        let jaque = try #require(athletes.first { $0.athleteName == "Jaque Fonseca" })
 
         // 2. Act: tenta atribuir ao Zeca o número 12
         athleteServices.updateAthleteShirtNumber(of: zeca, newNumber: 12)
@@ -184,8 +184,8 @@ struct AthleteServicesUnitTest {
         )
         try context.save()
 
-        let atletas = try context.fetch(FetchDescriptor<Athlete>())
-        let zeca = try #require(atletas.first { $0.athleteName == "Zeca Brito" })
+        let athletes = try context.fetch(FetchDescriptor<Athlete>())
+        let zeca = try #require(athletes.first { $0.athleteName == "Zeca Brito" })
 
         // 2. Act: tenta atribuir ao Zeca o número 100
         athleteServices.updateAthleteShirtNumber(of: zeca, newNumber: 100)
@@ -211,8 +211,8 @@ struct AthleteServicesUnitTest {
         )
         try context.save()
 
-        let atletas = try context.fetch(FetchDescriptor<Athlete>())
-        let zeca = try #require(atletas.first { $0.athleteName == "Zeca Brito" })
+        let athletes = try context.fetch(FetchDescriptor<Athlete>())
+        let zeca = try #require(athletes.first { $0.athleteName == "Zeca Brito" })
 
         // 2. Act: tenta atribuir ao Zeca o número -12
         athleteServices.updateAthleteShirtNumber(of: zeca, newNumber: -12)
@@ -238,8 +238,8 @@ struct AthleteServicesUnitTest {
         )
         try context.save()
 
-        let atletas = try context.fetch(FetchDescriptor<Athlete>())
-        let zeca = try #require(atletas.first { $0.athleteName == "Zeca Brito" })
+        let athletes = try context.fetch(FetchDescriptor<Athlete>())
+        let zeca = try #require(athletes.first { $0.athleteName == "Zeca Brito" })
 
         // 2. Act: tenta atribuir ao Zeca a posição de Central
         athleteServices.updatePosition(of: zeca, newPosition: .center)
@@ -265,8 +265,8 @@ struct AthleteServicesUnitTest {
         )
         try context.save()
 
-        let atletas = try context.fetch(FetchDescriptor<Athlete>())
-        let zeca = try #require(atletas.first { $0.athleteName == "Zeca Brito" })
+        let athletes = try context.fetch(FetchDescriptor<Athlete>())
+        let zeca = try #require(athletes.first { $0.athleteName == "Zeca Brito" })
 
         // 2. Act: tenta atribuir ao Zeca a posição de Central
         athleteServices.updatePosition(of: zeca, newPosition: .shootingGuard)
@@ -292,8 +292,8 @@ struct AthleteServicesUnitTest {
         )
         try context.save()
 
-        let atletas = try context.fetch(FetchDescriptor<Athlete>())
-        let zeca = try #require(atletas.first { $0.athleteName == "Zeca Brito" })
+        let athletes = try context.fetch(FetchDescriptor<Athlete>())
+        let zeca = try #require(athletes.first { $0.athleteName == "Zeca Brito" })
 
         // 2. Act: tenta atribuir ao Zeca o nome Brito Zeca
         athleteServices.updateAthleteName(of: zeca, newName: "Brito Zeca")
@@ -321,8 +321,8 @@ struct AthleteServicesUnitTest {
         )
         try context.save()
 
-        let atletas = try context.fetch(FetchDescriptor<Athlete>())
-        let zeca = try #require(atletas.first { $0.athleteName == "Zeca Brito" })
+        let athletes = try context.fetch(FetchDescriptor<Athlete>())
+        let zeca = try #require(athletes.first { $0.athleteName == "Zeca Brito" })
 
         // 2. Act: tenta atribuir a divisão de sub-15 para sub-12
         athleteServices.changeDivision(of: zeca, to: division2)
@@ -368,9 +368,9 @@ struct AthleteServicesUnitTest {
         )
         try context.save()
 
-        let atletas = try context.fetch(FetchDescriptor<Athlete>())
-        let zeca = try #require(atletas.first { $0.athleteName == "Zeca Brito" })
-        let jaque = try #require(atletas.first { $0.athleteName == "Jaque Fonseca" })
+        let athletes = try context.fetch(FetchDescriptor<Athlete>())
+        let zeca = try #require(athletes.first { $0.athleteName == "Zeca Brito" })
+        let jaque = try #require(athletes.first { $0.athleteName == "Jaque Fonseca" })
 
         // Vincula registros de AthleteMatches aos dois atletas
         let zecaStats = AthleteMatches(athlete: zeca, matches: match)
@@ -388,17 +388,17 @@ struct AthleteServicesUnitTest {
         try context.save()
 
         // 3. Assert: busca novamente no contexto para validar a remoção e a limpeza
-        let atletasRestantes = try context.fetch(FetchDescriptor<Athlete>())
-        let statsRestantes = try context.fetch(FetchDescriptor<AthleteMatches>())
+        let remainingAthletes = try context.fetch(FetchDescriptor<Athlete>())
+        let remainingStats = try context.fetch(FetchDescriptor<AthleteMatches>())
 
         // Zeca e seu AthleteMatches não devem mais existir
-        #expect(atletasRestantes.count == 1)
-        #expect(!atletasRestantes.contains { $0.athleteid == zecaID })
-        #expect(statsRestantes.count == 1)
-        #expect(!statsRestantes.contains { $0.athlete.athleteid == zecaID })
+        #expect(remainingAthletes.count == 1)
+        #expect(!remainingAthletes.contains { $0.athleteid == zecaID })
+        #expect(remainingStats.count == 1)
+        #expect(!remainingStats.contains { $0.athlete.athleteid == zecaID })
 
         // Jaque e seu AthleteMatches devem permanecer intactos
-        #expect(atletasRestantes.contains { $0.athleteid == jaqueID })
-        #expect(statsRestantes.contains { $0.athlete.athleteid == jaqueID })
+        #expect(remainingAthletes.contains { $0.athleteid == jaqueID })
+        #expect(remainingStats.contains { $0.athlete.athleteid == jaqueID })
     }
 }

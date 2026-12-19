@@ -154,7 +154,7 @@ struct EditTeamSheet: View {
 
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
-                .font(FontesApp.caption)
+                .font(AppFonts.caption)
                 .foregroundStyle(.secondary)
 
             content()

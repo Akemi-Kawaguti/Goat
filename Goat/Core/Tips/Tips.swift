@@ -40,7 +40,7 @@ struct TeamsOrderTip: Tip{
 }
 
 /// Apresenta o menu de ``Partida`` que ordena os jogos e filtra a lista por time.
-struct PartidasOrderFilterTip: Tip{
+struct MatchOrderFilterTip: Tip{
     var title: Text = Text("Ordenar e filtrar partidas")
     var message: Text? = Text("Toque no botão para ordenar e filtrar os times")
     var image: Image? = Image(systemName: "line.3.horizontal.decrease")
@@ -50,8 +50,8 @@ struct PartidasOrderFilterTip: Tip{
     }
 }
 
-/// Indica o botão de ``Partida`` que abre ``CriarPartida`` para agendar um jogo.
-struct PartidasButtonTip: Tip{
+/// Indica o botão de ``Partida`` que abre ``CreateMatch`` para agendar um jogo.
+struct MatchButtonTip: Tip{
     var title: Text = Text("Adicionar Partida")
     var message: Text? = Text("Toque no botão para adicionar partida")
     var image: Image? = Image(systemName: "flag.2.crossed.fill")
@@ -62,7 +62,7 @@ struct PartidasButtonTip: Tip{
 }
 
 /// Explica como alternar entre jogos futuros e encerrados no seletor de ``Partida``.
-struct PartidasPickerStatusTip:Tip{
+struct MatchPickerStatusTip:Tip{
     var title: Text = Text("Filtrar Status")
     var message: Text? = Text("Aqui você vê as partidas que irão acontecer e as que já aconteceram")
     var image: Image? = Image(systemName: "flag.pattern.checkered")
@@ -73,7 +73,7 @@ struct PartidasPickerStatusTip:Tip{
 }
 
 /// Apresenta os controles de ordenação e filtragem da tabela de ``AthleteView``.
-struct AtletasOrderFilterTip: Tip{
+struct AthletesOrderFilterTip: Tip{
     var title: Text = Text("Ordenar e filtrar atletas")
     var message: Text? = Text("Toque no botão para ordenar e filtrar os atletas")
     var image: Image? = Image(systemName: "line.3.horizontal.decrease")
@@ -84,7 +84,7 @@ struct AtletasOrderFilterTip: Tip{
 }
 
 /// Indica o botão de ``AthleteView`` que abre o formulário ``SheetAddAthlete``.
-struct AtletasButtonTip: Tip{
+struct AthletesButtonTip: Tip{
     var title: Text = Text("Adicionar atletas")
     var message: Text? = Text("Toque no botão para adicionar atletas")
     var image: Image? = Image(systemName: "person.fill")
@@ -96,8 +96,8 @@ struct AtletasButtonTip: Tip{
 
 /// Orienta a escolha de uma posição em ``BarAddToken`` mesmo com a quadra vazia.
 ///
-/// Ao adicionar uma peça, ``DrawingCanvasView`` encerra esta dica e libera ``CanvasQuadraRemoverTip``.
-struct CanvasQuadraTip: Tip {
+/// Ao adicionar uma peça, ``DrawingCanvasView`` encerra esta dica e libera ``CanvasCourtRemoveTip``.
+struct CanvasCourtTip: Tip {
     var title: Text = Text("Adicionar atletas à quadra")
     var message: Text? = Text("Toque em uma posição para adicionar um atleta à quadra.")
     var image: Image? = Image(systemName: "person.fill")
@@ -109,8 +109,8 @@ struct CanvasQuadraTip: Tip {
 
 /// Explica como arrastar uma peça para a lixeira ou tocar no botão para remover todas.
 ///
-/// A dica só aparece quando há peças na quadra e ``CanvasQuadraTip`` já terminou.
-struct CanvasQuadraRemoverTip: Tip {
+/// A dica só aparece quando há peças na quadra e ``CanvasCourtTip`` já terminou.
+struct CanvasCourtRemoveTip: Tip {
     var title: Text = Text("Remover atletas")
     var message: Text? = Text("Arraste um atleta até a lixeira para removê-lo ou toque nela para remover todos.")
     var image: Image? = Image(systemName: "trash.fill")

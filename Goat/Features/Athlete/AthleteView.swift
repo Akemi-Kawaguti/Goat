@@ -23,8 +23,8 @@ struct AthleteView: View {
     
     /// Apresenta a dica de filtros antes da dica de cadastro de atletas.
     @State private var tips = TipGroup(.ordered) {
-        AtletasOrderFilterTip()
-        AtletasButtonTip()
+        AthletesOrderFilterTip()
+        AthletesButtonTip()
     }
     
   
@@ -162,14 +162,14 @@ struct AthleteView: View {
                     textButton: "Adicionar atleta",
                     action: {
                         //marca a tip como cumprida ao tocar no botão
-                        (tips.currentTip as? AtletasButtonTip)?.invalidate(reason: .actionPerformed)
+                        (tips.currentTip as? AthletesButtonTip)?.invalidate(reason: .actionPerformed)
                         isShowingAddSheet = true
                     },
                     iconeButton: "plus"
                 )
                 .frame(maxWidth: .infinity)
                 // balão da tip abaixo do botão (depois do .frame)
-                .popoverTip(tips.currentTip as? AtletasButtonTip, arrowEdge: .bottom)
+                .popoverTip(tips.currentTip as? AthletesButtonTip, arrowEdge: .bottom)
             }
         }
         .padding(.horizontal, 16)
@@ -246,22 +246,22 @@ struct AthleteView: View {
         }
         .accessibilityLabel("Ordenar e filtrar atletas")
         // balão da tip abaixo do botão de filtro
-        .popoverTip(tips.currentTip as? AtletasOrderFilterTip, arrowEdge: .bottom)
+        .popoverTip(tips.currentTip as? AthletesOrderFilterTip, arrowEdge: .bottom)
         // qualquer mudança de ordenação ou filtro marca a tip como cumprida
         .onChange(of: viewModel.sortMetrics) {
-            (tips.currentTip as? AtletasOrderFilterTip)?.invalidate(reason: .actionPerformed)
+            (tips.currentTip as? AthletesOrderFilterTip)?.invalidate(reason: .actionPerformed)
         }
         .onChange(of: viewModel.sortNameAthlete) {
-            (tips.currentTip as? AtletasOrderFilterTip)?.invalidate(reason: .actionPerformed)
+            (tips.currentTip as? AthletesOrderFilterTip)?.invalidate(reason: .actionPerformed)
         }
         .onChange(of: viewModel.sortOrder) {
-            (tips.currentTip as? AtletasOrderFilterTip)?.invalidate(reason: .actionPerformed)
+            (tips.currentTip as? AthletesOrderFilterTip)?.invalidate(reason: .actionPerformed)
         }
         .onChange(of: viewModel.selectedDivision) {
-            (tips.currentTip as? AtletasOrderFilterTip)?.invalidate(reason: .actionPerformed)
+            (tips.currentTip as? AthletesOrderFilterTip)?.invalidate(reason: .actionPerformed)
         }
         .onChange(of: viewModel.selectedCategory) {
-            (tips.currentTip as? AtletasOrderFilterTip)?.invalidate(reason: .actionPerformed)
+            (tips.currentTip as? AthletesOrderFilterTip)?.invalidate(reason: .actionPerformed)
 
             // Se a divisão escolhida não pertence à nova categoria, volta para "Todas"
             if let division = viewModel.selectedDivision,
@@ -284,10 +284,10 @@ struct AthleteView: View {
                 .font(.system(size: 28))
 
             Text("Nenhum time selecionado")
-                .font(FontesApp.title1)
+                .font(AppFonts.title1)
 
             Text("Selecione um time no campo abaixo para aparecer os dados dos atletas.")
-                .font(FontesApp.callout)
+                .font(AppFonts.callout)
                 .foregroundStyle(.textPrimary)
                 .multilineTextAlignment(.center)
 

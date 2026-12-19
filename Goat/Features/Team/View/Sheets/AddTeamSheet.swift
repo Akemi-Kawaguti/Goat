@@ -58,7 +58,7 @@ struct AddTeamSheet: View {
                                             .fill(Color.secondary.opacity(0.15))
 
                                         Image(systemName: "camera.fill")
-                                            .font(isIPadLayout ? FontesApp.title1 : FontesApp.title2)
+                                            .font(isIPadLayout ? AppFonts.title1 : AppFonts.title2)
                                             .foregroundStyle(.primary)
                                     }
                                 }
@@ -77,11 +77,11 @@ struct AddTeamSheet: View {
                                 ? "Selecionar foto do time"
                                 : "Alterar foto do time"
                             )
-                            .font(isIPadLayout ? FontesApp.callout : FontesApp.callout)
+                            .font(isIPadLayout ? AppFonts.callout : AppFonts.callout)
                             .fontWeight(.medium)
 
                             Text("Escolha uma imagem para representar o time.")
-                                .font(isIPadLayout ? FontesApp.subheadline : FontesApp.caption)
+                                .font(isIPadLayout ? AppFonts.subheadline : AppFonts.caption)
                                 .foregroundStyle(.secondary)
                         }
                     }
@@ -151,7 +151,7 @@ struct AddTeamSheet: View {
 
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
-                .font(FontesApp.caption)
+                .font(AppFonts.caption)
                 .foregroundStyle(.secondary)
 
             content()

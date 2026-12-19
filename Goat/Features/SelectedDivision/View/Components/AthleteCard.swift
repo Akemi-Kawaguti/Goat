@@ -10,7 +10,7 @@ import SwiftData
 
 /// Cartão horizontal responsivo que apresenta a foto, nome, número da camisa e posição de um ``Athlete``.
 ///
-/// Adapta dimensões de avatar e estilos tipográficos de ``FontesApp`` conforme a classe de tamanho
+/// Adapta dimensões de avatar e estilos tipográficos de ``AppFonts`` conforme a classe de tamanho
 /// horizontal (`iPad` vs `iPhone`) e exibe um ícone padrão caso o atleta não possua foto cadastrada.
 struct AthleteCard: View {
     
@@ -46,24 +46,24 @@ struct AthleteCard: View {
             
             VStack (alignment: .leading){
                 Text(athlete.athleteName)
-                    .font(isIPadLayout ? FontesApp.title1 : FontesApp.title2)
+                    .font(isIPadLayout ? AppFonts.title1 : AppFonts.title2)
                     .foregroundStyle(.textPrimary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.85)
                 
                 HStack{
                     Text("#\(athlete.shirtNumber)")
-                        .font(isIPadLayout ? FontesApp.callout : FontesApp.subheadline)
+                        .font(isIPadLayout ? AppFonts.callout : AppFonts.subheadline)
                         .foregroundStyle(.textSecondary)
                         .lineLimit(1)
                         .minimumScaleFactor(0.85)
                     
                     Text("•")
-                            .font(isIPadLayout ? FontesApp.title2 : FontesApp.title3)
+                            .font(isIPadLayout ? AppFonts.title2 : AppFonts.title3)
                             .foregroundStyle(.textSecondary)
                     
                     Text(athlete.athletePosition.rawValue)
-                        .font(isIPadLayout ? FontesApp.callout : FontesApp.subheadline)
+                        .font(isIPadLayout ? AppFonts.callout : AppFonts.subheadline)
                         .foregroundStyle(.textSecondary)
                         .lineLimit(1)
                         .minimumScaleFactor(0.85)

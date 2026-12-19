@@ -33,7 +33,7 @@ struct SheetDivision: View {
                     
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Divisão")
-                            .font(FontesApp.footnote)
+                            .font(AppFonts.footnote)
                             .foregroundStyle(Color.textSecondary)
 
                         CustomPicker(
@@ -46,7 +46,7 @@ struct SheetDivision: View {
 
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Categoria")
-                            .font(FontesApp.footnote)
+                            .font(AppFonts.footnote)
                             .foregroundStyle(Color.textSecondary)
 
                         CustomPicker(
@@ -59,7 +59,7 @@ struct SheetDivision: View {
                     
                     if availableDivisions.isEmpty && availableCategories.isEmpty {
                         Text("Todas as divisões e categorias já foram criadas para este time.")
-                            .font(FontesApp.footnote)
+                            .font(AppFonts.footnote)
                             .foregroundStyle(Color.textSecondary)
                     }
                 }
