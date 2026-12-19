@@ -32,16 +32,16 @@ struct CardMatchNotExist: View {
     var body: some View {
         VStack(spacing: isIpadLayout ? 20 : 16) {
             Image(systemName: cardIcon)
-                .font(isIpadLayout ? FontesApp.largeTitle : FontesApp.title1)
+                .font(isIpadLayout ? AppFonts.largeTitle : AppFonts.title1)
                 .foregroundStyle(Color.primary)
 
             Text(cardTitle)
-                .font(isIpadLayout ? FontesApp.title1 : FontesApp.title2)
+                .font(isIpadLayout ? AppFonts.title1 : AppFonts.title2)
                 .foregroundStyle(Color.textPrimary)
                 .multilineTextAlignment(.center)
 
             Text(cardDescription)
-                .font(FontesApp.subheadline)
+                .font(AppFonts.subheadline)
                 .foregroundStyle(Color.textSecondary)
                 .multilineTextAlignment(.center)
 

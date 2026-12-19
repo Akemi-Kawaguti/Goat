@@ -29,30 +29,30 @@ struct SelectedDivisionViewModelUnitTest {
 
         let sub15 = Division(name: .sub15, category: .male)
         let sub18 = Division(name: .sub18, category: .male)
-        let sub20Vazia = Division(name: .sub20, category: .female)
+        let emptySub20 = Division(name: .sub20, category: .female)
 
-        let atletaSub15A = Athlete(athleteName: "Zeca", birthDate: .now, shirtNumber: 23, athletePosition: .shootingGuard, division: sub15)
-        let atletaSub15B = Athlete(athleteName: "Lucas", birthDate: .now, shirtNumber: 7, athletePosition: .smallForward, division: sub15)
-        let atletaSub18 = Athlete(athleteName: "Pedro", birthDate: .now, shirtNumber: 15, athletePosition: .center, division: sub18)
+        let athleteSub15A = Athlete(athleteName: "Zeca", birthDate: .now, shirtNumber: 23, athletePosition: .shootingGuard, division: sub15)
+        let athleteSub15B = Athlete(athleteName: "Lucas", birthDate: .now, shirtNumber: 7, athletePosition: .smallForward, division: sub15)
+        let athleteSub18 = Athlete(athleteName: "Pedro", birthDate: .now, shirtNumber: 15, athletePosition: .center, division: sub18)
 
         context.insert(sub15)
         context.insert(sub18)
-        context.insert(sub20Vazia)
-        context.insert(atletaSub15A)
-        context.insert(atletaSub15B)
-        context.insert(atletaSub18)
+        context.insert(emptySub20)
+        context.insert(athleteSub15A)
+        context.insert(athleteSub15B)
+        context.insert(athleteSub18)
         try context.save()
 
-        let todos = [atletaSub15A, atletaSub15B, atletaSub18]
+        let all = [athleteSub15A, athleteSub15B, athleteSub18]
 
         // Deve retornar apenas os atletas vinculados à Sub-15
-        let resultadoSub15 = viewModel.atletasFiltradosEOrdenados(de: todos, para: sub15)
-        #expect(resultadoSub15.count == 2)
-        #expect(resultadoSub15.allSatisfy { $0.division.id == sub15.id })
+        let sub15Result = viewModel.filteredAndSortedAthletes(of: all, to: sub15)
+        #expect(sub15Result.count == 2)
+        #expect(sub15Result.allSatisfy { $0.division.id == sub15.id })
 
         // Divisão sem atletas ou entrada vazia deve retornar array vazio
-        #expect(viewModel.atletasFiltradosEOrdenados(de: todos, para: sub20Vazia).isEmpty)
-        #expect(viewModel.atletasFiltradosEOrdenados(de: [], para: sub15).isEmpty)
+        #expect(viewModel.filteredAndSortedAthletes(of: all, to: emptySub20).isEmpty)
+        #expect(viewModel.filteredAndSortedAthletes(of: [], to: sub15).isEmpty)
     }
 
     @Test func testOrdenacaoPorNumeroCamisa() throws {
@@ -63,29 +63,29 @@ struct SelectedDivisionViewModelUnitTest {
         let sub15 = Division(name: .sub15, category: .male)
         let sub18 = Division(name: .sub18, category: .male)
 
-        let camisa23 = Athlete(athleteName: "Zeca", birthDate: .now, shirtNumber: 23, athletePosition: .shootingGuard, division: sub15)
-        let camisa7 = Athlete(athleteName: "Lucas", birthDate: .now, shirtNumber: 7, athletePosition: .smallForward, division: sub15)
-        let camisa15 = Athlete(athleteName: "Pedro", birthDate: .now, shirtNumber: 15, athletePosition: .center, division: sub15)
-        let atletaOutraDivisao = Athlete(athleteName: "Outro", birthDate: .now, shirtNumber: 1, athletePosition: .pointGuard, division: sub18)
+        let shirt23 = Athlete(athleteName: "Zeca", birthDate: .now, shirtNumber: 23, athletePosition: .shootingGuard, division: sub15)
+        let shirt7 = Athlete(athleteName: "Lucas", birthDate: .now, shirtNumber: 7, athletePosition: .smallForward, division: sub15)
+        let shirt15 = Athlete(athleteName: "Pedro", birthDate: .now, shirtNumber: 15, athletePosition: .center, division: sub15)
+        let athleteFromAnotherDivision = Athlete(athleteName: "Outro", birthDate: .now, shirtNumber: 1, athletePosition: .pointGuard, division: sub18)
 
         context.insert(sub15)
         context.insert(sub18)
-        for atleta in [camisa23, camisa7, camisa15, atletaOutraDivisao] {
-            context.insert(atleta)
+        for athlete in [shirt23, shirt7, shirt15, athleteFromAnotherDivision] {
+            context.insert(athlete)
         }
         try context.save()
 
-        let todos = [camisa23, camisa7, camisa15, atletaOutraDivisao]
+        let all = [shirt23, shirt7, shirt15, athleteFromAnotherDivision]
 
-        // 1. Menor número de camisa para o maior (.camisaMenor)
-        viewModel.ordemSelecionada = .camisaMenor
-        let crescente = viewModel.atletasFiltradosEOrdenados(de: todos, para: sub15)
-        #expect(crescente.map(\.shirtNumber) == [7, 15, 23])
+        // 1. Menor número de camisa para o maior (.smallerShirt)
+        viewModel.selectedOrder = .smallerShirt
+        let ascending = viewModel.filteredAndSortedAthletes(of: all, to: sub15)
+        #expect(ascending.map(\.shirtNumber) == [7, 15, 23])
 
-        // 2. Maior número de camisa para o menor (.camisaMaior)
-        viewModel.ordemSelecionada = .camisaMaior
-        let decrescente = viewModel.atletasFiltradosEOrdenados(de: todos, para: sub15)
-        #expect(decrescente.map(\.shirtNumber) == [23, 15, 7])
+        // 2. Maior número de camisa para o menor (.largestShirt)
+        viewModel.selectedOrder = .largestShirt
+        let descending = viewModel.filteredAndSortedAthletes(of: all, to: sub15)
+        #expect(descending.map(\.shirtNumber) == [23, 15, 7])
     }
 
     @Test func testOrdenacaoAlfabetica() throws {
@@ -93,8 +93,8 @@ struct SelectedDivisionViewModelUnitTest {
         let context = container.mainContext
         let viewModel = SelectedDivisionViewModel()
 
-        // O padrão inicial deve ser ordem alfabética crescente (.alfabeticaAZ)
-        #expect(viewModel.ordemSelecionada == .alfabeticaAZ)
+        // O padrão inicial deve ser ordem alfabética crescente (.alphabeticalAZ)
+        #expect(viewModel.selectedOrder == .alphabeticalAZ)
 
         let sub15 = Division(name: .sub15, category: .male)
         let zeca = Athlete(athleteName: "Zeca", birthDate: .now, shirtNumber: 23, athletePosition: .shootingGuard, division: sub15)
@@ -107,15 +107,15 @@ struct SelectedDivisionViewModelUnitTest {
         context.insert(lucas)
         try context.save()
 
-        let todos = [zeca, ana, lucas]
+        let all = [zeca, ana, lucas]
 
-        // 1. Ordem alfabética A -> Z (.alfabeticaAZ)
-        let ordemAZ = viewModel.atletasFiltradosEOrdenados(de: todos, para: sub15)
-        #expect(ordemAZ.map(\.athleteName) == ["Ana", "Lucas", "Zeca"])
+        // 1. Ordem alfabética A -> Z (.alphabeticalAZ)
+        let orderAZ = viewModel.filteredAndSortedAthletes(of: all, to: sub15)
+        #expect(orderAZ.map(\.athleteName) == ["Ana", "Lucas", "Zeca"])
 
-        // 2. Ordem alfabética Z -> A (.alfabeticaZA)
-        viewModel.ordemSelecionada = .alfabeticaZA
-        let ordemZA = viewModel.atletasFiltradosEOrdenados(de: todos, para: sub15)
-        #expect(ordemZA.map(\.athleteName) == ["Zeca", "Lucas", "Ana"])
+        // 2. Ordem alfabética Z -> A (.alphabeticalZA)
+        viewModel.selectedOrder = .alphabeticalZA
+        let orderZA = viewModel.filteredAndSortedAthletes(of: all, to: sub15)
+        #expect(orderZA.map(\.athleteName) == ["Zeca", "Lucas", "Ana"])
     }
 }

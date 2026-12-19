@@ -29,30 +29,30 @@ struct CardMatch: View {
         VStack(alignment: .leading, spacing: isIpadLayout ? 14 : 10) {
             Text("\(returnDate(in: match))")
                 .foregroundStyle(.action)
-                .font(isIpadLayout ? FontesApp.caption : FontesApp.subheadline)
+                .font(isIpadLayout ? AppFonts.caption : AppFonts.subheadline)
 
             Text("\(teamName) × \(match.opponentTeam)")
-                .font(isIpadLayout ? FontesApp.title1 : FontesApp.title2)
+                .font(isIpadLayout ? AppFonts.title1 : AppFonts.title2)
                 .foregroundStyle(Color.textPrimary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
 
             Text("Campeonato: \(match.championship)")
-                .font(isIpadLayout ? FontesApp.footnote : FontesApp.subheadline)
+                .font(isIpadLayout ? AppFonts.footnote : AppFonts.subheadline)
                 .foregroundStyle(Color.textPrimary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
 
             HStack(spacing: 8) {
                 Text("\(match.division.category.rawValue)")
-                    .font(isIpadLayout ? FontesApp.subheadline : FontesApp.caption)
+                    .font(isIpadLayout ? AppFonts.subheadline : AppFonts.caption)
                     .foregroundStyle(Color.textPrimary)
                     .padding(.vertical, 5)
                     .padding(.horizontal, 10)
                     .glassEffect()
 
                 Text("\(match.division.name.rawValue)")
-                    .font(isIpadLayout ? FontesApp.subheadline : FontesApp.caption)
+                    .font(isIpadLayout ? AppFonts.subheadline : AppFonts.caption)
                     .foregroundStyle(Color.textPrimary)
                     .padding(.vertical, 5)
                     .padding(.horizontal, 12)

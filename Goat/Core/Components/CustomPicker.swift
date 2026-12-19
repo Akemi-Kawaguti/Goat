@@ -50,7 +50,7 @@ struct CustomPicker<T: Hashable & CaseIterable & RawRepresentable>: View where T
         } label: {
             HStack {
                 Text(selection?.rawValue ?? title)
-                    .font(FontesApp.body)
+                    .font(AppFonts.body)
                     .foregroundStyle(Color.primary)
                 
                 Spacer()

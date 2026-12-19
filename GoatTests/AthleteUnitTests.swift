@@ -33,10 +33,10 @@ struct AthleteUnitTests {
         context.insert(mock)
         try context.save()
 
-        let atletasSalvos = try context.fetch(FetchDescriptor<Athlete>())
-        #expect(atletasSalvos.count == 1)
-        #expect(atletasSalvos.first?.athleteName == "Deco")
-        #expect(atletasSalvos.first?.shirtNumber == 11)
+        let savedAthletes = try context.fetch(FetchDescriptor<Athlete>())
+        #expect(savedAthletes.count == 1)
+        #expect(savedAthletes.first?.athleteName == "Deco")
+        #expect(savedAthletes.first?.shirtNumber == 11)
     }
 
     // Teste de deleção de atleta do banco de dados
@@ -60,7 +60,7 @@ struct AthleteUnitTests {
         context.delete(mock)
         try context.save()
 
-        let atletasSalvos = try context.fetch(FetchDescriptor<Athlete>())
-        #expect(atletasSalvos.count == 0)
+        let savedAthletes = try context.fetch(FetchDescriptor<Athlete>())
+        #expect(savedAthletes.count == 0)
     }
 }

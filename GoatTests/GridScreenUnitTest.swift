@@ -13,33 +13,33 @@ import Testing
 struct GridScreenUnitTest {
 
     @Test func testGridScreenColumnCountAndSpacing() {
-        // 1. Layout regular (iPad): deve utilizar colunasIPad e o espaçamento informado
-        let colunasRegular = GridScreen.gridScreen(
-            colunasIPad: 4,
-            colunasIPhone: 2,
-            espacamento: 32,
+        // 1. Layout regular (iPad): deve utilizar iPadColumns e o espaçamento informado
+        let regularColumns = GridScreen.gridScreen(
+            iPadColumns: 4,
+            iPhoneColumns: 2,
+            spacing: 32,
             horizontalSizeClass: .regular
         )
-        #expect(colunasRegular.count == 4)
-        #expect(colunasRegular.allSatisfy { $0.spacing == 32 })
+        #expect(regularColumns.count == 4)
+        #expect(regularColumns.allSatisfy { $0.spacing == 32 })
 
-        // 2. Layout compacto (iPhone): deve utilizar colunasIPhone e o espaçamento padrão (24)
-        let colunasCompacto = GridScreen.gridScreen(
-            colunasIPad: 4,
-            colunasIPhone: 2,
+        // 2. Layout compacto (iPhone): deve utilizar iPhoneColumns e o espaçamento padrão (24)
+        let compactColumns = GridScreen.gridScreen(
+            iPadColumns: 4,
+            iPhoneColumns: 2,
             horizontalSizeClass: .compact
         )
-        #expect(colunasCompacto.count == 2)
-        #expect(colunasCompacto.allSatisfy { $0.spacing == 24 })
+        #expect(compactColumns.count == 2)
+        #expect(compactColumns.allSatisfy { $0.spacing == 24 })
 
-        // 3. Classe de tamanho horizontal indefinida (nil): deve assumir o fallback de colunasIPhone
-        let colunasNil = GridScreen.gridScreen(
-            colunasIPad: 3,
-            colunasIPhone: 1,
-            espacamento: 16,
+        // 3. Classe de tamanho horizontal indefinida (nil): deve assumir o fallback de iPhoneColumns
+        let nilColumns = GridScreen.gridScreen(
+            iPadColumns: 3,
+            iPhoneColumns: 1,
+            spacing: 16,
             horizontalSizeClass: nil
         )
-        #expect(colunasNil.count == 1)
-        #expect(colunasNil.first?.spacing == 16)
+        #expect(nilColumns.count == 1)
+        #expect(nilColumns.first?.spacing == 16)
     }
 }

@@ -35,7 +35,7 @@ struct CardMatchUnitTest {
         let data1 = try #require(calendar.date(from: DateComponents(year: 2026, month: 12, day: 8, hour: 14, minute: 30)))
         let data2 = try #require(calendar.date(from: DateComponents(year: 2027, month: 3, day: 5, hour: 9, minute: 0)))
 
-        let partida1 = Matches(
+        let match1 = Matches(
             team: team,
             opponentTeam: "Raptors",
             championship: "Copa Estadual",
@@ -43,7 +43,7 @@ struct CardMatchUnitTest {
             division: division,
             status: .future
         )
-        let partida2 = Matches(
+        let match2 = Matches(
             team: team,
             opponentTeam: "Falcões",
             championship: "Liga Nacional",
@@ -51,11 +51,11 @@ struct CardMatchUnitTest {
             division: division,
             status: .future
         )
-        context.insert(partida1)
-        context.insert(partida2)
+        context.insert(match1)
+        context.insert(match2)
         try context.save()
 
-        #expect(returnDate(in: partida1) == "08/12/2026")
-        #expect(returnDate(in: partida2) == "05/03/2027")
+        #expect(returnDate(in: match1) == "08/12/2026")
+        #expect(returnDate(in: match2) == "05/03/2027")
     }
 }

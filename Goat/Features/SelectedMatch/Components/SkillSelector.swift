@@ -55,12 +55,12 @@ struct SkillSelector: View {
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(skillAthlete.athlete.athleteName)
-                        .font(isIpadLayout ? FontesApp.title2 : FontesApp.headline)
+                        .font(isIpadLayout ? AppFonts.title2 : AppFonts.headline)
                         .foregroundStyle(Color.textPrimary)
                         .lineLimit(1)
 
                     Text("#\(skillAthlete.athlete.shirtNumber) · \(skillAthlete.athlete.athletePosition.rawValue)")
-                        .font(isIpadLayout ? FontesApp.subheadline : FontesApp.caption)
+                        .font(isIpadLayout ? AppFonts.subheadline : AppFonts.caption)
                         .foregroundStyle(Color.textSecondary)
                         .lineLimit(1)
                 }
@@ -70,7 +70,7 @@ struct SkillSelector: View {
                 let currentValue = Int(skillAthlete.skills[skill, default: 0])
                 HStack(spacing: 12) {
                     Text(skill.rawValue)
-                        .font(isIpadLayout ? FontesApp.headline : FontesApp.subheadline)
+                        .font(isIpadLayout ? AppFonts.headline : AppFonts.subheadline)
                         .foregroundStyle(Color.textPrimary)
                         .lineLimit(1)
                         .minimumScaleFactor(0.85)
@@ -95,7 +95,7 @@ struct SkillSelector: View {
                         .opacity(skillAthlete.matches.status == .closed ? 0.5 : 1)
 
                         Text("\(currentValue)")
-                            .font(isIpadLayout ? FontesApp.metricSmall : FontesApp.title2)
+                            .font(isIpadLayout ? AppFonts.metricSmall : AppFonts.title2)
                             .monospacedDigit()
                             .frame(minWidth: 32)
                             .multilineTextAlignment(.center)

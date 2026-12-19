@@ -247,7 +247,7 @@ struct TableAthlete: View {
                     .frame(width: Layout.statWidth, alignment: .leading)
             }
         }
-        .font(FontesApp.caption)
+        .font(AppFonts.caption)
         .foregroundStyle(.textTertiary)
         .padding(.horizontal, Layout.horizontalPadding)
         .padding(.vertical, 16)
@@ -273,14 +273,14 @@ struct TableAthlete: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
 
             Text(athlete.division.name.rawValue)
-                .font(FontesApp.subheadline)
+                .font(AppFonts.subheadline)
                 .fontWeight(.semibold)
                 .foregroundStyle(.textTertiary)
                 .frame(width: Layout.divisionWidth, alignment: .leading)
 
             // célula da categoria (faltava; sem ela as colunas desalinhavam)
             Text(athlete.division.category.rawValue)
-                .font(FontesApp.subheadline)
+                .font(AppFonts.subheadline)
                 .fontWeight(.semibold)
                 .foregroundStyle(.textTertiary)
                 .frame(width: Layout.categoryWidth, alignment: .leading)
@@ -293,7 +293,7 @@ struct TableAthlete: View {
                         in: statistics
                     )
                 )
-                .font(FontesApp.body)
+                .font(AppFonts.body)
                 .fontWeight(.semibold)
                 .foregroundStyle(.textPrimary)
                 .frame(width: Layout.statWidth, alignment: .leading)
@@ -323,14 +323,14 @@ struct TableAthlete: View {
             VStack(alignment: .leading, spacing: 6) {
 
                 Text(athlete.athleteName)
-                    .font(FontesApp.headline)
+                    .font(AppFonts.headline)
                     .foregroundStyle(.textPrimary)
                     .fontWeight(.bold)
                     .lineLimit(1)
 
                 // categoria adicionada ao final do subtítulo
                 Text("#\(athlete.shirtNumber) - \(athlete.athletePosition.rawValue)  ·  \(athlete.division.name.rawValue)  ·  \(athlete.division.category.rawValue)")
-                    .font(FontesApp.subheadline)
+                    .font(AppFonts.subheadline)
                     .foregroundStyle(.textSecondary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.75)
@@ -349,7 +349,7 @@ struct TableAthlete: View {
                     VStack(spacing: 10) {
 
                         Text(column.title)
-                            .font(FontesApp.caption)
+                            .font(AppFonts.caption)
                             .fontWeight(.semibold)
                             .foregroundStyle(.textTertiary)
                             .lineLimit(1)
@@ -361,7 +361,7 @@ struct TableAthlete: View {
                                 in: statistics
                             )
                         )
-                        .font(FontesApp.headline)
+                        .font(AppFonts.headline)
                         .fontWeight(.bold)
                         .foregroundStyle(.textPrimary)
                         .lineLimit(1)
@@ -394,12 +394,12 @@ struct TableAthlete: View {
         VStack(alignment: .leading, spacing: 4) {
 
             Text(athlete.athleteName)
-                .font(FontesApp.subheadline)
+                .font(AppFonts.subheadline)
                 .foregroundStyle(.textPrimary)
                 .lineLimit(1)
 
             Text("#\(athlete.shirtNumber) · \(athlete.athletePosition.rawValue)")
-                .font(FontesApp.caption)
+                .font(AppFonts.caption)
                 .foregroundStyle(.textTertiary)
                 .lineLimit(1)
         }

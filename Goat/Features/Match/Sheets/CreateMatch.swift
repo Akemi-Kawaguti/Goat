@@ -1,5 +1,5 @@
 //
-//  CriarPartida.swift
+//  CreateMatch.swift
 //  Goat
 //
 //  Created by Andre on 02/12/26.
@@ -13,7 +13,7 @@ import SwiftData
 /// Quando ``match`` é `nil`, o formulário Adicionar Partida insere um registro
 /// com status ``Status/future`` via ``MatchesService``. Quando ``match`` recebe uma instância existente,
 /// preenche os campos atuais e atualiza o confronto correspondente.
-struct CriarPartida: View {
+struct CreateMatch: View {
     /// Cria a partida ou aplica as alterações aos dados do confronto atual.
     private var matchService = MatchesService()
     @Environment(\.dismiss) private var dismiss
@@ -52,7 +52,7 @@ struct CriarPartida: View {
                 VStack(alignment: .leading, spacing: 16) {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Nome do time")
-                            .font(FontesApp.footnote)
+                            .font(AppFonts.footnote)
                             .foregroundStyle(Color.textSecondary)
                         
                         CustomPickerOptional(
@@ -65,7 +65,7 @@ struct CriarPartida: View {
                     }
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Categoria")
-                            .font(FontesApp.footnote)
+                            .font(AppFonts.footnote)
                             .foregroundStyle(Color.textSecondary)
 
                         CustomPicker(
@@ -78,7 +78,7 @@ struct CriarPartida: View {
                     }
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Divisão")
-                            .font(FontesApp.footnote)
+                            .font(AppFonts.footnote)
                             .foregroundStyle(Color.textSecondary)
 
                         CustomPickerOptional(
@@ -95,7 +95,7 @@ struct CriarPartida: View {
                     }
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Nome do adversário")
-                            .font(FontesApp.footnote)
+                            .font(AppFonts.footnote)
                             .foregroundStyle(Color.textSecondary)
 
                         TextField("Digite aqui o nome adversário", text: $opponent)
@@ -107,7 +107,7 @@ struct CriarPartida: View {
                     }
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Nome do campeonato")
-                            .font(FontesApp.footnote)
+                            .font(AppFonts.footnote)
                             .foregroundStyle(Color.textSecondary)
 
                         TextField("Digite aqui o nome campeonato", text: $championsShip)
@@ -119,7 +119,7 @@ struct CriarPartida: View {
                     }
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Data da partida")
-                            .font(FontesApp.footnote)
+                            .font(AppFonts.footnote)
                             .foregroundStyle(Color.textSecondary)
                         HStack {
                             DatePicker("Data", selection: $selectedDate, displayedComponents: .date)
@@ -234,6 +234,6 @@ struct CriarPartida: View {
 }
 
 #Preview {
-    CriarPartida()
+    CreateMatch()
         .modelContainer(previewContainer)
 }

@@ -5,8 +5,8 @@ import TipKit
 ///
 /// Permite alternar entre partidas futuras e encerradas (``Status``), pesquisar por adversário,
 /// campeonato ou time via ``SearchBarView``, ordenar resultados por ``Partida/MatchSortOrder``, criar ou editar
-/// jogos em ``CriarPartida`` e navegar para os detalhes estatísticos em ``SelectedMatchView``.
-struct Partida: View {
+/// jogos em ``CreateMatch`` e navegar para os detalhes estatísticos em ``SelectedMatchView``.
+struct Match: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
     /// Estado das partidas que o seletor segmentado mantém visíveis.
@@ -37,9 +37,9 @@ struct Partida: View {
     
     /// Ordem das dicas de filtros, criação e seleção de status.
     @State private var tips = TipGroup(.ordered) {
-        PartidasOrderFilterTip()
-        PartidasButtonTip()
-        PartidasPickerStatusTip()
+        MatchOrderFilterTip()
+        MatchButtonTip()
+        MatchPickerStatusTip()
     }
     
     
@@ -71,27 +71,27 @@ struct Partida: View {
     /// Partidas que atendem simultaneamente ao status, ao time e à busca, na ordem escolhida.
     ///
     /// A busca ignora maiúsculas e minúsculas. A ordenação por adversário usa a comparação local de nomes.
-    private var partidasFilter: [Matches] {
+    private var matchFilter: [Matches] {
         let query = searchQuery
-        let filtradas = matches.filter { partida in
-            let matchesStatus = partida.status == selection
-            let matchesTeam = selectedTeamFilter == nil || partida.team?.persistentModelID == selectedTeamFilter
+        let filtered = matches.filter { match in
+            let matchesStatus = match.status == selection
+            let matchesTeam = selectedTeamFilter == nil || match.team?.persistentModelID == selectedTeamFilter
             let matchesSearch = query.isEmpty
-                || partida.opponentTeam.localizedCaseInsensitiveContains(query)
-                || partida.championship.localizedCaseInsensitiveContains(query)
-                || partida.teamDisplayName(in: teams).localizedCaseInsensitiveContains(query)
+                || match.opponentTeam.localizedCaseInsensitiveContains(query)
+                || match.championship.localizedCaseInsensitiveContains(query)
+                || match.teamDisplayName(in: teams).localizedCaseInsensitiveContains(query)
             return matchesStatus && matchesTeam && matchesSearch
         }
 
         switch sortOrder {
         case .newest:
-            return filtradas.sorted { $0.date > $1.date }
+            return filtered.sorted { $0.date > $1.date }
         case .oldest:
-            return filtradas.sorted { $0.date < $1.date }
+            return filtered.sorted { $0.date < $1.date }
         case .opponentAZ:
-            return filtradas.sorted { $0.opponentTeam.localizedStandardCompare($1.opponentTeam) == .orderedAscending }
+            return filtered.sorted { $0.opponentTeam.localizedStandardCompare($1.opponentTeam) == .orderedAscending }
         case .opponentZA:
-            return filtradas.sorted { $0.opponentTeam.localizedStandardCompare($1.opponentTeam) == .orderedDescending }
+            return filtered.sorted { $0.opponentTeam.localizedStandardCompare($1.opponentTeam) == .orderedDescending }
         }
     }
 
@@ -119,7 +119,7 @@ struct Partida: View {
                 VStack(alignment: .center, spacing: 12) {
                     HStack(spacing: 12) {
                         Text("Partidas")
-                            .font(isIpadLayout ? FontesApp.largeTitle : FontesApp.title1)
+                            .font(isIpadLayout ? AppFonts.largeTitle : AppFonts.title1)
                             .lineLimit(1)
                             .minimumScaleFactor(0.8)
                         Spacer()
@@ -146,22 +146,22 @@ struct Partida: View {
                         }
                         .accessibilityLabel("Ordenar e filtrar partidas")
                         .popoverTip(
-                            isPresentingOverlay ? nil : tips.currentTip as? PartidasOrderFilterTip,
+                            isPresentingOverlay ? nil : tips.currentTip as? MatchOrderFilterTip,
                             arrowEdge: .top
                         )
                         .onChange(of: selection) {
-                            (tips.currentTip as? PartidasPickerStatusTip)?.invalidate(reason: .actionPerformed)
+                            (tips.currentTip as? MatchPickerStatusTip)?.invalidate(reason: .actionPerformed)
                         }
                         .onChange(of: selectedTeamFilter) {
-                            (tips.currentTip as? PartidasOrderFilterTip)?.invalidate(reason: .actionPerformed)
+                            (tips.currentTip as? MatchOrderFilterTip)?.invalidate(reason: .actionPerformed)
                         }
                         ComponentButton(textButton: "Adicionar partida", action: {
-                            (tips.currentTip as? PartidasButtonTip)?.invalidate(reason: .actionPerformed)
+                            (tips.currentTip as? MatchButtonTip)?.invalidate(reason: .actionPerformed)
                             sheetOpen.toggle()
                         }, iconeButton: "plus")
                         .frame(width: isIpadLayout ? 200 : 165)
                         .popoverTip(
-                            isPresentingOverlay ? nil : tips.currentTip as? PartidasButtonTip,
+                            isPresentingOverlay ? nil : tips.currentTip as? MatchButtonTip,
                             arrowEdge: .top
                         )
                     }
@@ -176,15 +176,15 @@ struct Partida: View {
                         .pickerStyle(.segmented)
                         .frame(maxWidth: 370)
                         .popoverTip(
-                            isPresentingOverlay ? nil : tips.currentTip as? PartidasPickerStatusTip,
+                            isPresentingOverlay ? nil : tips.currentTip as? MatchPickerStatusTip,
                             arrowEdge: .bottom
                         )
                         .onChange(of: selection) {
-                            (tips.currentTip as? PartidasPickerStatusTip)?.invalidate(reason: .actionPerformed)
+                            (tips.currentTip as? MatchPickerStatusTip)?.invalidate(reason: .actionPerformed)
                         }
                         .padding(.bottom, isIpadLayout ? 16 : 8)
                     }
-                    let results = partidasFilter
+                    let results = matchFilter
                     if results.isEmpty {
                         Spacer()
                         if !searchQuery.isEmpty {
@@ -222,24 +222,24 @@ struct Partida: View {
                     } else {
                         ScrollView {
                             LazyVGrid(columns: isIpadLayout ? columns : columnsIphone, spacing: 16) {
-                                ForEach(results) { partida in
-                                    NavigationLink(destination: SelectedMatchView(match: partida)) {
-                                        CardMatch(match: partida, teamName: partida.teamDisplayName(in: teams))
+                                ForEach(results) { match in
+                                    NavigationLink(destination: SelectedMatchView(match: match)) {
+                                        CardMatch(match: match, teamName: match.teamDisplayName(in: teams))
                                             .contextMenu {
                                                 Button(role: .confirm) {
-                                                    if partida.status == .future {
-                                                        matchesService.changeMatchStatus(to: partida, status: .closed)
+                                                    if match.status == .future {
+                                                        matchesService.changeMatchStatus(to: match, status: .closed)
                                                     } else {
-                                                        matchesService.changeMatchStatus(to: partida, status: .future)
+                                                        matchesService.changeMatchStatus(to: match, status: .future)
                                                     }
                                                 } label: {
                                                     Label(
-                                                        partida.status == .future ? "Encerrar Partida" : "Voltar partida",
-                                                        systemImage: partida.status == .future ? "checkmark.seal" : "arrow.uturn.left"
+                                                        match.status == .future ? "Encerrar Partida" : "Voltar partida",
+                                                        systemImage: match.status == .future ? "checkmark.seal" : "arrow.uturn.left"
                                                     )
                                                 }
                                                 Button(role: .confirm) {
-                                                    sheetEdit = partida
+                                                    sheetEdit = match
                                                 } label: {
                                                     HStack {
                                                         Image(systemName: "pencil")
@@ -247,7 +247,7 @@ struct Partida: View {
                                                     }
                                                 }
                                                 Button(role: .destructive) {
-                                                    matchToDelete = partida
+                                                    matchToDelete = match
                                                     showAlert.toggle()
                                                 } label: {
                                                     Label {
@@ -275,11 +275,11 @@ struct Partida: View {
                         .pickerStyle(.segmented)
                         .frame(maxWidth: 370)
                         .popoverTip(
-                            isPresentingOverlay ? nil : tips.currentTip as? PartidasPickerStatusTip,
+                            isPresentingOverlay ? nil : tips.currentTip as? MatchPickerStatusTip,
                             arrowEdge: .bottom
                         )
                         .onChange(of: selection) {
-                            (tips.currentTip as? PartidasPickerStatusTip)?.invalidate(reason: .actionPerformed)
+                            (tips.currentTip as? MatchPickerStatusTip)?.invalidate(reason: .actionPerformed)
                         }
                         .padding(.bottom, isIpadLayout ? 16 : 8)
                     }
@@ -294,24 +294,24 @@ struct Partida: View {
                 }
             }
             .sheet(isPresented: $sheetOpen) {
-                CriarPartida { message in
+                CreateMatch { message in
                     toastMessage = message
                 }
             }
-            .sheet(item: $sheetEdit) { partida in
-                CriarPartida(match: partida)
+            .sheet(item: $sheetEdit) { match in
+                CreateMatch(match: match)
             }
             .appAlert(
                 "Excluir partida?",
                 isPresented: $showAlert,
                 presenting: matchToDelete
-            ) { partida in
+            ) { match in
                 Button("Voltar", role: .cancel) {}
                 Button("Excluir", role: .destructive) {
-                    matchesService.deleteMatch(partida, in: context)
+                    matchesService.deleteMatch(match, in: context)
                 }
-            } message: { partida in
-                Text("Tem certeza que deseja excluir a partida contra \(partida.opponentTeam)? Essa ação não poderá ser desfeita")
+            } message: { match in
+                Text("Tem certeza que deseja excluir a partida contra \(match.opponentTeam)? Essa ação não poderá ser desfeita")
             }
             .appToast(message: $toastMessage)
         }
@@ -350,6 +350,6 @@ struct SearchBarView: View {
 }
 
 #Preview {
-    Partida()
+    Match()
         .modelContainer(previewContainer)
 }

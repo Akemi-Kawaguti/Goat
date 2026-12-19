@@ -28,13 +28,13 @@ struct SubCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(division.name.rawValue)
-                .font(isIPadLayout ? FontesApp.title2 : FontesApp.title3)
+                .font(isIPadLayout ? AppFonts.title2 : AppFonts.title3)
                 .foregroundStyle(.textPrimary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.85)
             
             Text("Ver atletas")
-                .font(isIPadLayout ? FontesApp.subheadline : FontesApp.caption)
+                .font(isIPadLayout ? AppFonts.subheadline : AppFonts.caption)
                 .foregroundStyle(.textSecondary)
                 .lineLimit(1)
         }

@@ -37,14 +37,14 @@ struct BarAddToken: View {
                 } label: {
                     VStack(spacing: 4) {
                         Text("\(canvasViewModel.definePositionAbreviation(to: position.rawValue).uppercased())")
-                            .font(isIpadLayout ? FontesApp.largeTitle : FontesApp.headline)
+                            .font(isIpadLayout ? AppFonts.largeTitle : AppFonts.headline)
                             .foregroundStyle(Color.white)
                             .frame(width: circleSize, height: circleSize)
                             .background(Color.black)
                             .clipShape(Circle())
 
                         Text(position.rawValue.uppercased())
-                            .font(FontesApp.caption)
+                            .font(AppFonts.caption)
                             .foregroundStyle(Color.textPrimary)
                             .lineLimit(1)
                             .minimumScaleFactor(0.65)

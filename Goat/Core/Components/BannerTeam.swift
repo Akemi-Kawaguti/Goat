@@ -13,7 +13,7 @@ import SwiftUI
 /// `BannerTeam` apresenta a imagem armazenada em `team.teamPhoto` em formato circular
 /// de `100x100` pontos. Caso o time ainda não possua foto cadastrada, exibe um placeholder
 /// circular com o símbolo `"shield.fill"`. Logo abaixo, renderiza o nome do time utilizando
-/// a fonte ``FontesApp/title1``.
+/// a fonte ``AppFonts/title1``.
 ///
 /// ### Exemplo de uso
 /// ```swift
@@ -41,7 +41,7 @@ struct BannerTeam: View {
                     ZStack {
                         Color.secondary.opacity(0.2)
                         Image(systemName: "shield.fill")
-                            .font(FontesApp.title1)
+                            .font(AppFonts.title1)
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -52,7 +52,7 @@ struct BannerTeam: View {
             .contentShape(Circle())
 
             Text(team.teamName)
-                .font(FontesApp.title1)
+                .font(AppFonts.title1)
         }
     }
 }
