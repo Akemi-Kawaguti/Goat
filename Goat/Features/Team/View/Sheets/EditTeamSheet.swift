@@ -153,9 +153,15 @@ struct EditTeamSheet: View {
     ) -> some View {
 
         VStack(alignment: .leading, spacing: 8) {
-            Text(title)
-                .font(AppFonts.caption)
-                .foregroundStyle(.secondary)
+            HStack(alignment: .top) {
+                Text(title)
+                    .font(AppFonts.caption)
+                    .foregroundStyle(.secondary)
+                
+                if viewModel.teamName.trimmingCharacters(in: .whitespacesAndNewlines) == "" {
+                    RequiredFieldWarning()
+                }
+            }
 
             content()
         }

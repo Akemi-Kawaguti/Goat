@@ -32,6 +32,14 @@ import PhotosUI
 /// - ``athleteEditing``
 /// - ``onAdd``
 struct SheetAddAthlete: View {
+    
+    /// Enum que define qual dado será utilizado em um determinado campo obrigatório
+    private enum RequiredFieldType {
+        case athleteName
+        case shirtNumber
+        case position
+        case notRequired
+    }
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
@@ -85,7 +93,7 @@ struct SheetAddAthlete: View {
                             
                     }
 
-                    field("Nome do atleta") {
+                    field("Nome do atleta", type: .athleteName) {
                         TextField("Nome do atleta", text: $viewModel.athleteName)
                             .inputBox()
                     }
@@ -103,7 +111,7 @@ struct SheetAddAthlete: View {
                         }
                     }
 
-                    field("Número da camisa") {
+                    field("Número da camisa", type: .shirtNumber) {
                         TextField("0", text: $viewModel.shirtNumber)
                             .keyboardType(.asciiCapableNumberPad)
                             .autocorrectionDisabled()
@@ -119,7 +127,7 @@ struct SheetAddAthlete: View {
                         }
                     }
 
-                    field("Posição") {
+                    field("Posição", type: .position) {
                         CustomPicker(
                             title: "Selecione uma posição",
                             options: Positions.allCases,
@@ -227,16 +235,38 @@ struct SheetAddAthlete: View {
     ///
     /// - Parameters:
     ///   - title: Rótulo descritivo exibido acima do componente de entrada.
+    ///   - requiredFieldType: Tipo do campo obrigatório, se não obrigatório, recebe `.notRequired` por padrão
     ///   - content: Conteúdo visual do campo de entrada construído via `@ViewBuilder`.
     /// - Returns: Uma visualização vertical alinhada à esquerda contendo o rótulo e o campo.
     private func field<Content: View>(
         _ title: String,
+        type requiredFieldType: RequiredFieldType = .notRequired,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(title)
-                .font(AppFonts.caption)
-                .foregroundStyle(.secondary)
+        
+        let requiredLabelCondition = {
+            switch requiredFieldType {
+            case .athleteName:
+                viewModel.athleteName.trimmingCharacters(in: .whitespacesAndNewlines) == ""
+            case .shirtNumber:
+                viewModel.shirtNumber.trimmingCharacters(in: .whitespacesAndNewlines) == ""
+            case .position:
+                viewModel.athletePosition == nil
+            case .notRequired:
+                false
+            }
+        }
+        
+        return VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .top) {
+                Text(title)
+                    .font(AppFonts.caption)
+                    .foregroundStyle(.secondary)
+                
+                if requiredLabelCondition() {
+                    RequiredFieldWarning()
+                }
+            }
 
             content()
         }

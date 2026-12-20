@@ -32,9 +32,15 @@ struct SheetDivision: View {
                     let availableCategories = viewModel.availableCategories(for: team)
                     
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Divisão")
-                            .font(AppFonts.footnote)
-                            .foregroundStyle(Color.textSecondary)
+                        HStack(alignment: .top) {
+                            Text("Divisão")
+                                .font(AppFonts.footnote)
+                                .foregroundStyle(Color.textSecondary)
+                            
+                            if viewModel.division == nil {
+                                RequiredFieldWarning()
+                            }
+                        }
 
                         CustomPicker(
                             title: "Selecione uma divisão",
@@ -45,9 +51,15 @@ struct SheetDivision: View {
                     }
 
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Categoria")
-                            .font(AppFonts.footnote)
-                            .foregroundStyle(Color.textSecondary)
+                        HStack(alignment: .top) {
+                            Text("Categoria")
+                                .font(AppFonts.footnote)
+                                .foregroundStyle(Color.textSecondary)
+                            
+                            if viewModel.category == nil {
+                                RequiredFieldWarning()
+                            }
+                        }
 
                         CustomPicker(
                             title: "Selecione uma categoria",
