@@ -51,9 +51,15 @@ struct CreateMatch: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Nome do time")
-                            .font(AppFonts.footnote)
-                            .foregroundStyle(Color.textSecondary)
+                        HStack {
+                            Text("Nome do time")
+                                .font(AppFonts.footnote)
+                                .foregroundStyle(Color.textSecondary)
+                            
+                            if selectedTeam == nil {
+                                RequiredFieldWarning()
+                            }
+                        }
                         
                         CustomPickerOptional(
                             title: "Selecione o time",
@@ -64,9 +70,15 @@ struct CreateMatch: View {
                         )
                     }
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Categoria")
-                            .font(AppFonts.footnote)
-                            .foregroundStyle(Color.textSecondary)
+                        HStack {
+                            Text("Categoria")
+                                .font(AppFonts.footnote)
+                                .foregroundStyle(Color.textSecondary)
+                            
+                            if selectedCategory == nil {
+                                RequiredFieldWarning()
+                            }
+                        }
 
                         CustomPicker(
                             title: "Selecione uma categoria",
@@ -77,9 +89,15 @@ struct CreateMatch: View {
                         .opacity(selectedTeam == nil ? 0.6 : 1.0)
                     }
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Divisão")
-                            .font(AppFonts.footnote)
-                            .foregroundStyle(Color.textSecondary)
+                        HStack {
+                            Text("Divisão")
+                                .font(AppFonts.footnote)
+                                .foregroundStyle(Color.textSecondary)
+                            
+                            if selectedDivision == nil {
+                                RequiredFieldWarning()
+                            }
+                        }
 
                         CustomPickerOptional(
                             title: (selectedCategory != nil && filteredDivisions.isEmpty)
@@ -94,9 +112,15 @@ struct CreateMatch: View {
                         .opacity(selectedCategory == nil || filteredDivisions.isEmpty ? 0.6 : 1.0)
                     }
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Nome do adversário")
-                            .font(AppFonts.footnote)
-                            .foregroundStyle(Color.textSecondary)
+                        HStack {
+                            Text("Nome do adversário")
+                                .font(AppFonts.footnote)
+                                .foregroundStyle(Color.textSecondary)
+                            
+                            if opponent.trimmingCharacters(in: .whitespacesAndNewlines) == "" {
+                                RequiredFieldWarning()
+                            }
+                        }
 
                         TextField("Digite aqui o nome adversário", text: $opponent)
                             .padding()
@@ -106,9 +130,15 @@ struct CreateMatch: View {
                             .clipShape(RoundedRectangle(cornerRadius: 12))
                     }
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Nome do campeonato")
-                            .font(AppFonts.footnote)
-                            .foregroundStyle(Color.textSecondary)
+                        HStack {
+                            Text("Nome do campeonato")
+                                .font(AppFonts.footnote)
+                                .foregroundStyle(Color.textSecondary)
+                            
+                            if championsShip.trimmingCharacters(in: .whitespacesAndNewlines) == "" {
+                                RequiredFieldWarning()
+                            }
+                        }
 
                         TextField("Digite aqui o nome campeonato", text: $championsShip)
                             .padding()

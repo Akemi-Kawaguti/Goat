@@ -139,6 +139,14 @@ enum AppFonts {
         relativeTo: .caption
     )
         .weight(.medium)
+    
+    /// Legenda compacta para o indicador de campos obrigatórios (`11pt`, peso `.semibold`, relativo a `.caption2`
+    static let caption2 = Font.custom(
+        "Special Gothic",
+        size: 11,
+        relativeTo: .caption2
+    )
+        .weight(.semibold)
 
     // MARK: - Métricas (Special Gothic Condensed One)
 
