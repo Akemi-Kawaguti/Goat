@@ -123,6 +123,14 @@ enum AppFonts {
         relativeTo: .subheadline
     )
         .weight(.regular)
+    
+    /// Legenda compacta para rótulos de campos (`12pt`, peso `.medium`, relativo a `.caption`).
+    static let subheadlineMedium = Font.custom(
+        "Special Gothic",
+        size: 15,
+        relativeTo: .subheadline
+    )
+        .weight(.medium)
 
     /// Nota auxiliar ou metadado secundário (`13pt`, peso `.regular`, relativo a `.footnote`).
     static let footnote = Font.custom(

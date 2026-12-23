@@ -34,7 +34,7 @@ struct SheetDivision: View {
                     VStack(alignment: .leading, spacing: 8) {
                         HStack(alignment: .top) {
                             Text("Divisão")
-                                .font(AppFonts.footnote)
+                                .font(AppFonts.subheadlineMedium)
                                 .foregroundStyle(Color.textSecondary)
                             
                             if viewModel.division == nil {
@@ -53,7 +53,7 @@ struct SheetDivision: View {
                     VStack(alignment: .leading, spacing: 8) {
                         HStack(alignment: .top) {
                             Text("Categoria")
-                                .font(AppFonts.footnote)
+                                .font(AppFonts.subheadlineMedium)
                                 .foregroundStyle(Color.textSecondary)
                             
                             if viewModel.category == nil {

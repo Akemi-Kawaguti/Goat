@@ -152,7 +152,7 @@ struct AddTeamSheet: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .top) {
                 Text(title)
-                    .font(AppFonts.caption)
+                    .font(AppFonts.subheadlineMedium)
                     .foregroundStyle(.secondary)
                 
                 if viewModel.teamName.trimmingCharacters(in: .whitespacesAndNewlines) == "" {

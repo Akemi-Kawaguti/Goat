@@ -53,7 +53,7 @@ struct CreateMatch: View {
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
                             Text("Nome do time")
-                                .font(AppFonts.footnote)
+                                .font(AppFonts.subheadlineMedium)
                                 .foregroundStyle(Color.textSecondary)
                             
                             if selectedTeam == nil {
@@ -72,7 +72,7 @@ struct CreateMatch: View {
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
                             Text("Categoria")
-                                .font(AppFonts.footnote)
+                                .font(AppFonts.subheadlineMedium)
                                 .foregroundStyle(Color.textSecondary)
                             
                             if selectedCategory == nil {
@@ -91,7 +91,7 @@ struct CreateMatch: View {
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
                             Text("Divisão")
-                                .font(AppFonts.footnote)
+                                .font(AppFonts.subheadlineMedium)
                                 .foregroundStyle(Color.textSecondary)
                             
                             if selectedDivision == nil {
@@ -114,7 +114,7 @@ struct CreateMatch: View {
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
                             Text("Nome do adversário")
-                                .font(AppFonts.footnote)
+                                .font(AppFonts.subheadlineMedium)
                                 .foregroundStyle(Color.textSecondary)
                             
                             if opponent.trimmingCharacters(in: .whitespacesAndNewlines) == "" {
@@ -132,7 +132,7 @@ struct CreateMatch: View {
                     VStack(alignment: .leading, spacing: 8) {
                         HStack {
                             Text("Nome do campeonato")
-                                .font(AppFonts.footnote)
+                                .font(AppFonts.subheadlineMedium)
                                 .foregroundStyle(Color.textSecondary)
                             
                             if championsShip.trimmingCharacters(in: .whitespacesAndNewlines) == "" {
@@ -149,7 +149,7 @@ struct CreateMatch: View {
                     }
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Data da partida")
-                            .font(AppFonts.footnote)
+                            .font(AppFonts.subheadlineMedium)
                             .foregroundStyle(Color.textSecondary)
                         HStack {
                             DatePicker("Data", selection: $selectedDate, displayedComponents: .date)

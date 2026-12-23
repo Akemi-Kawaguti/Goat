@@ -260,7 +260,7 @@ struct SheetAddAthlete: View {
         return VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .top) {
                 Text(title)
-                    .font(AppFonts.caption)
+                    .font(AppFonts.subheadlineMedium)
                     .foregroundStyle(.secondary)
                 
                 if requiredLabelCondition() {
