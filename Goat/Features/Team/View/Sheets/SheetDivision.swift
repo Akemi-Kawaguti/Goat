@@ -32,9 +32,15 @@ struct SheetDivision: View {
                     let availableCategories = viewModel.availableCategories(for: team)
                     
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Divisão")
-                            .font(FontesApp.footnote)
-                            .foregroundStyle(Color.textSecondary)
+                        HStack(alignment: .top) {
+                            Text("Divisão")
+                                .font(AppFonts.subheadlineMedium)
+                                .foregroundStyle(Color.textSecondary)
+                            
+                            if viewModel.division == nil {
+                                RequiredFieldWarning()
+                            }
+                        }
 
                         CustomPicker(
                             title: "Selecione uma divisão",
@@ -45,9 +51,15 @@ struct SheetDivision: View {
                     }
 
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Categoria")
-                            .font(FontesApp.footnote)
-                            .foregroundStyle(Color.textSecondary)
+                        HStack(alignment: .top) {
+                            Text("Categoria")
+                                .font(AppFonts.subheadlineMedium)
+                                .foregroundStyle(Color.textSecondary)
+                            
+                            if viewModel.category == nil {
+                                RequiredFieldWarning()
+                            }
+                        }
 
                         CustomPicker(
                             title: "Selecione uma categoria",
@@ -59,7 +71,7 @@ struct SheetDivision: View {
                     
                     if availableDivisions.isEmpty && availableCategories.isEmpty {
                         Text("Todas as divisões e categorias já foram criadas para este time.")
-                            .font(FontesApp.footnote)
+                            .font(AppFonts.footnote)
                             .foregroundStyle(Color.textSecondary)
                     }
                 }

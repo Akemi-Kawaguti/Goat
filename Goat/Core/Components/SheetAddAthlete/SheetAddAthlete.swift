@@ -32,6 +32,14 @@ import PhotosUI
 /// - ``athleteEditing``
 /// - ``onAdd``
 struct SheetAddAthlete: View {
+    
+    /// Enum que define qual dado será utilizado em um determinado campo obrigatório
+    private enum RequiredFieldType {
+        case athleteName
+        case shirtNumber
+        case position
+        case notRequired
+    }
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
@@ -81,11 +89,11 @@ struct SheetAddAthlete: View {
                         }
 
                         Text(viewModel.athletePhoto == nil ? "Selecionar foto do atleta" : "Alterar foto do atleta")
-                            .font(FontesApp.callout)
+                            .font(AppFonts.callout)
                             
                     }
 
-                    field("Nome do atleta") {
+                    field("Nome do atleta", type: .athleteName) {
                         TextField("Nome do atleta", text: $viewModel.athleteName)
                             .inputBox()
                     }
@@ -99,10 +107,11 @@ struct SheetAddAthlete: View {
                                 displayedComponents: .date
                             )
                             .labelsHidden()
+                            .environment(\.locale, Locale(identifier: "pt-BR"))
                         }
                     }
 
-                    field("Número da camisa") {
+                    field("Número da camisa", type: .shirtNumber) {
                         TextField("0", text: $viewModel.shirtNumber)
                             .keyboardType(.asciiCapableNumberPad)
                             .autocorrectionDisabled()
@@ -113,12 +122,12 @@ struct SheetAddAthlete: View {
 
                         if let shirtNumberError = viewModel.shirtNumberError {
                             Text(shirtNumberError)
-                                .font(FontesApp.caption)
+                                .font(AppFonts.caption)
                                 .foregroundStyle(.red)
                         }
                     }
 
-                    field("Posição") {
+                    field("Posição", type: .position) {
                         CustomPicker(
                             title: "Selecione uma posição",
                             options: Positions.allCases,
@@ -140,20 +149,20 @@ struct SheetAddAthlete: View {
                     
                     field("Divisão") {
                         // filtra as divisões de acordo com a categoria selecionada
-                        let divisoesFiltradas = team.teamDivision.filter { division in
+                        let filteredDivision = team.teamDivision.filter { division in
                             guard let selectedCategory = viewModel.athleteCategory else {
                                 return false
                             }
                             return division.category == selectedCategory
                         }
 
-                        let isDivisionDisabled = preselectedDivision != nil || viewModel.athleteCategory == nil || divisoesFiltradas.isEmpty
+                        let isDivisionDisabled = preselectedDivision != nil || viewModel.athleteCategory == nil || filteredDivision.isEmpty
 
                         CustomPickerOptional(
-                            title: (viewModel.athleteCategory != nil && divisoesFiltradas.isEmpty)
+                            title: (viewModel.athleteCategory != nil && filteredDivision.isEmpty)
                                 ? "Nenhuma divisão nesta categoria"
                                 : "Selecione uma divisão",
-                            options: divisoesFiltradas,
+                            options: filteredDivision,
                             selection: $viewModel.athleteDivision,
                             label: { $0.name.rawValue }
                         )
@@ -199,6 +208,7 @@ struct SheetAddAthlete: View {
                 }
             }
         }
+        .scrollDismissesKeyboard(.interactively)
         .presentationBackground(Color.background)
         .task(id: selectedPhoto) {
             guard let selectedPhoto else { return }
@@ -225,16 +235,38 @@ struct SheetAddAthlete: View {
     ///
     /// - Parameters:
     ///   - title: Rótulo descritivo exibido acima do componente de entrada.
+    ///   - requiredFieldType: Tipo do campo obrigatório, se não obrigatório, recebe `.notRequired` por padrão
     ///   - content: Conteúdo visual do campo de entrada construído via `@ViewBuilder`.
     /// - Returns: Uma visualização vertical alinhada à esquerda contendo o rótulo e o campo.
     private func field<Content: View>(
         _ title: String,
+        type requiredFieldType: RequiredFieldType = .notRequired,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(title)
-                .font(FontesApp.caption)
-                .foregroundStyle(.secondary)
+        
+        let requiredLabelCondition = {
+            switch requiredFieldType {
+            case .athleteName:
+                viewModel.athleteName.trimmingCharacters(in: .whitespacesAndNewlines) == ""
+            case .shirtNumber:
+                viewModel.shirtNumber.trimmingCharacters(in: .whitespacesAndNewlines) == ""
+            case .position:
+                viewModel.athletePosition == nil
+            case .notRequired:
+                false
+            }
+        }
+        
+        return VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .top) {
+                Text(title)
+                    .font(AppFonts.subheadlineMedium)
+                    .foregroundStyle(.secondary)
+                
+                if requiredLabelCondition() {
+                    RequiredFieldWarning()
+                }
+            }
 
             content()
         }

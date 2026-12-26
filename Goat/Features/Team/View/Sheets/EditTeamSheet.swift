@@ -1,31 +1,36 @@
 //
-//  AddTeamSheet.swift
+//  EditTeamSheet.swift
 //  Goat
 //
-//  Created by Rebeca Emanuela Calmon de Andrade Alves on 03/12/26.
+//  Created by Rebeca Emanuela Calmon de Andrade Alves on 08/12/26.
 //
-
 
 import SwiftUI
 import SwiftData
 import PhotosUI
 
-/// Formulário modal (`sheet`) responsivo para criação de um novo ``Team``.
+/// Formulário modal (`sheet`) responsivo para edição de um ``Team`` existente.
 ///
-/// Permite escolher uma imagem na fototeca via `PhotosPicker` e informar o nome da equipe,
-/// delegando o carregamento assíncrono da foto, a validação e o salvamento no SwiftData
-/// para ``AddTeamViewModel``.
-struct AddTeamSheet: View {
+/// Mantém o mesmo layout da ``AddTeamSheet``, iniciando com a foto e o nome já cadastrados
+/// na equipe selecionada.
+struct EditTeamSheet: View {
 
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.modelContext) private var modelContext
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
-    @State private var viewModel = AddTeamViewModel()
+    /// Time cujos dados o formulário permite editar.
+    let team: Team
+
+    @State private var viewModel: EditTeamViewModel
     @State private var selectedPhoto: PhotosPickerItem?
 
-    /// Callback acionado após salvar o novo time com sucesso, recebendo a mensagem de confirmação.
-    var onAdd: ((String) -> Void)? = nil
+    /// Abre o formulário com os dados atuais do time.
+    ///
+    /// - Parameter team: Equipe que será atualizada ao confirmar a edição.
+    init(team: Team) {
+        self.team = team
+        _viewModel = State(initialValue: EditTeamViewModel(team: team))
+    }
 
     // Identifica o layout do iPad
     private var isIPadLayout: Bool {
@@ -38,8 +43,7 @@ struct AddTeamSheet: View {
                 VStack(alignment: .leading, spacing: isIPadLayout ? 32 : 24) {
 
                     // Seleção da foto do time
-                    HStack(spacing: 16) {
-
+                    field("Foto do time") {
                         PhotosPicker(
                             selection: $selectedPhoto,
                             matching: .images
@@ -58,8 +62,8 @@ struct AddTeamSheet: View {
                                             .fill(Color.secondary.opacity(0.15))
 
                                         Image(systemName: "camera.fill")
-                                            .font(isIPadLayout ? FontesApp.title1 : FontesApp.title2)
-                                            .foregroundStyle(.primary)
+                                            .font(isIPadLayout ? .title : .title2)
+                                            .foregroundStyle(.secondary)
                                     }
                                 }
                             }
@@ -68,22 +72,16 @@ struct AddTeamSheet: View {
                                 height: isIPadLayout ? 110 : 90
                             )
                             .clipShape(Circle())
+                            .overlay(alignment: .bottomTrailing) {
+                                Image(systemName: viewModel.teamPhoto == nil ? "plus" : "pencil")
+                                    .font(.system(size: 14, weight: .bold))
+                                    .foregroundStyle(.white)
+                                    .frame(width: 32, height: 32)
+                                    .background(Color.action, in: Circle())
+                            }
                         }
                         .buttonStyle(.plain)
-
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text(
-                                viewModel.teamPhoto == nil
-                                ? "Selecionar foto do time"
-                                : "Alterar foto do time"
-                            )
-                            .font(isIPadLayout ? FontesApp.callout : FontesApp.callout)
-                            .fontWeight(.medium)
-
-                            Text("Escolha uma imagem para representar o time.")
-                                .font(isIPadLayout ? FontesApp.subheadline : FontesApp.caption)
-                                .foregroundStyle(.secondary)
-                        }
+                        .accessibilityLabel(viewModel.teamPhoto == nil ? "Selecionar foto do time" : "Alterar foto do time")
                     }
 
                     // Nome do time
@@ -100,7 +98,7 @@ struct AddTeamSheet: View {
                 .frame(maxWidth: 850, alignment: .leading)
                 .frame(maxWidth: .infinity, alignment: .center)
             }
-            .navigationTitle("Adicionar time")
+            .navigationTitle("Editar time")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
 
@@ -116,9 +114,7 @@ struct AddTeamSheet: View {
 
                 ToolbarItem(placement: .confirmationAction) {
                     Button {
-                        let teamName = viewModel.teamName.trimmingCharacters(in: .whitespacesAndNewlines)
-                        if viewModel.save(context: modelContext) {
-                            onAdd?("O time \(teamName) foi adicionado")
+                        if viewModel.save() {
                             dismiss()
                         }
                     } label: {
@@ -159,7 +155,7 @@ struct AddTeamSheet: View {
     }
 }
 
-// Estilo dos campos
+
 private extension View {
 
     /// Aplica ao campo de nome o fundo arredondado e as margens internas do formulário.
@@ -167,22 +163,9 @@ private extension View {
         self
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color(.separator))
+            .background(Color(.systemGray6))
             .clipShape(
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
             )
     }
-}
-
-
-#Preview {
-    let config = ModelConfiguration(isStoredInMemoryOnly: true)
-
-    let container = try! ModelContainer(
-        for: Team.self,
-        configurations: config
-    )
-
-    return AddTeamSheet()
-        .modelContainer(container)
 }

@@ -47,13 +47,13 @@ struct TeamServiceUnitTest {
         #expect(team.teamPhoto == nil)
 
         // 1. Define foto pela primeira vez
-        let primeiraFoto = Data([0x89, 0x50, 0x4E, 0x47])
-        teamService.updatePhoto(in: team, new: primeiraFoto)
-        #expect(team.teamPhoto == primeiraFoto)
+        let firstPhoto = Data([0x89, 0x50, 0x4E, 0x47])
+        teamService.updatePhoto(in: team, new: firstPhoto)
+        #expect(team.teamPhoto == firstPhoto)
 
         // 2. Substitui uma foto já existente
-        let segundaFoto = Data([0xFF, 0xD8, 0xFF, 0xE0])
-        teamService.updatePhoto(in: team, new: segundaFoto)
-        #expect(team.teamPhoto == segundaFoto)
+        let secondPhoto = Data([0xFF, 0xD8, 0xFF, 0xE0])
+        teamService.updatePhoto(in: team, new: secondPhoto)
+        #expect(team.teamPhoto == secondPhoto)
     }
 }

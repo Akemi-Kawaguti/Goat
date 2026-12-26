@@ -22,9 +22,9 @@ struct GridScreen {
     ///
     /// private var columns: [GridItem] {
     ///     GridScreen.gridScreen(
-    ///         colunasIPad: 4,
-    ///         colunasIPhone: 2,
-    ///         espacamento: 24,
+    ///         iPadColumns: 4,
+    ///         iPhoneColumns: 2,
+    ///         spacing: 24,
     ///         horizontalSizeClass: horizontalSizeClass
     ///     )
     /// }
@@ -37,18 +37,18 @@ struct GridScreen {
     /// ```
     ///
     /// - Parameters:
-    ///   - colunasIPad: Quantidade de colunas utilizadas quando `horizontalSizeClass` é `.regular` (ex.: iPad em tela cheia).
-    ///   - colunasIPhone: Quantidade de colunas utilizadas quando `horizontalSizeClass` é `.compact` ou `nil` (ex.: iPhone em retrato).
-    ///   - espacamento: Espaçamento horizontal, em pontos, entre cada coluna. O valor padrão é `24`.
+    ///   - iPadColumns: Quantidade de colunas utilizadas quando `horizontalSizeClass` é `.regular` (ex.: iPad em tela cheia).
+    ///   - iPhoneColumns: Quantidade de colunas utilizadas quando `horizontalSizeClass` é `.compact` ou `nil` (ex.: iPhone em retrato).
+    ///   - spacing: Espaçamento horizontal, em pontos, entre cada coluna. O valor padrão é `24`.
     ///   - horizontalSizeClass: Classe de tamanho horizontal atual obtida do ambiente SwiftUI.
     /// - Returns: Um array de `GridItem` com tamanho `.flexible()` pronto para uso em `LazyVGrid`.
     static func gridScreen(
-        colunasIPad: Int,
-        colunasIPhone: Int,
-        espacamento: CGFloat = 24,
+        iPadColumns: Int,
+        iPhoneColumns: Int,
+        spacing: CGFloat = 24,
         horizontalSizeClass: UserInterfaceSizeClass?
     ) -> [GridItem] {
-        let count = (horizontalSizeClass == .regular) ? colunasIPad : colunasIPhone
-        return Array(repeating: GridItem(.flexible(), spacing: espacamento), count: count)
+        let count = (horizontalSizeClass == .regular) ? iPadColumns : iPhoneColumns
+        return Array(repeating: GridItem(.flexible(), spacing: spacing), count: count)
     }
 }

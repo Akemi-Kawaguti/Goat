@@ -48,7 +48,7 @@ struct AppToastModifier: ViewModifier {
                             .font(.body)
 
                         Text(message)
-                            .font(FontesApp.subheadline)
+                            .font(AppFonts.subheadline)
                             .fontWeight(.medium)
                             .foregroundStyle(.white)
                             .lineLimit(2)

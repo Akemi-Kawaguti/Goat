@@ -51,29 +51,29 @@ struct SelectedMatchView: View {
                 VStack(alignment: .leading, spacing: isIpadLayout ? 14 : 10) {
                     Text("\(returnDate(in: match))")
                         .foregroundStyle(.action)
-                        .font(isIpadLayout ? FontesApp.title3 : FontesApp.subheadline)
+                        .font(isIpadLayout ? AppFonts.title3 : AppFonts.subheadline)
                     
                     Text("\(match.teamDisplayName(in: teams)) × \(match.opponentTeam)")
-                        .font(isIpadLayout ? FontesApp.largeTitle : FontesApp.title2)
+                        .font(isIpadLayout ? AppFonts.largeTitle : AppFonts.title2)
                         .lineLimit(2)
                         .minimumScaleFactor(0.8)
                     
                     Text("Campeonato: \(match.championship)")
-                        .font(isIpadLayout ? FontesApp.callout : FontesApp.subheadline)
+                        .font(isIpadLayout ? AppFonts.callout : AppFonts.subheadline)
                         .foregroundStyle(Color.textPrimary)
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
                     
                     HStack(spacing: 8) {
                         Text(match.division.category.rawValue)
-                            .font(isIpadLayout ? FontesApp.subheadline : FontesApp.caption)
+                            .font(isIpadLayout ? AppFonts.subheadline : AppFonts.caption)
                             .foregroundStyle(Color.textPrimary)
                             .padding(.vertical, 5)
                             .padding(.horizontal, 10)
                             .glassEffect()
                         
                         Text(match.division.name.rawValue)
-                            .font(isIpadLayout ? FontesApp.subheadline : FontesApp.caption)
+                            .font(isIpadLayout ? AppFonts.subheadline : AppFonts.caption)
                             .foregroundStyle(Color.textPrimary)
                             .padding(.vertical, 5)
                             .padding(.horizontal, 12)
@@ -87,7 +87,7 @@ struct SelectedMatchView: View {
                         Spacer()
                         
                         Text("Não há atletas nessa divisão")
-                            .font(isIpadLayout ? FontesApp.title1 : FontesApp.title3)
+                            .font(isIpadLayout ? AppFonts.title1 : AppFonts.title3)
                             .foregroundStyle(.textSecondary)
                             .frame(maxWidth: .infinity, alignment: .center)
                         

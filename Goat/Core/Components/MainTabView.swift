@@ -26,7 +26,7 @@ struct MainTabView: View {
             }
 
             Tab {
-                Partida()
+                Match()
                     .tint(.accentColor)
             } label: {
                 tabLabel("Partidas", systemImage: "trophy.fill")

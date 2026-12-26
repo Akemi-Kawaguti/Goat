@@ -1,5 +1,5 @@
 //
-//  CriarPartida.swift
+//  CreateMatch.swift
 //  Goat
 //
 //  Created by Andre on 02/12/26.
@@ -13,7 +13,7 @@ import SwiftData
 /// Quando ``match`` é `nil`, o formulário Adicionar Partida insere um registro
 /// com status ``Status/future`` via ``MatchesService``. Quando ``match`` recebe uma instância existente,
 /// preenche os campos atuais e atualiza o confronto correspondente.
-struct CriarPartida: View {
+struct CreateMatch: View {
     /// Cria a partida ou aplica as alterações aos dados do confronto atual.
     private var matchService = MatchesService()
     @Environment(\.dismiss) private var dismiss
@@ -51,9 +51,15 @@ struct CriarPartida: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Nome do time")
-                            .font(FontesApp.footnote)
-                            .foregroundStyle(Color.textSecondary)
+                        HStack {
+                            Text("Nome do time")
+                                .font(AppFonts.subheadlineMedium)
+                                .foregroundStyle(Color.textSecondary)
+                            
+                            if selectedTeam == nil {
+                                RequiredFieldWarning()
+                            }
+                        }
                         
                         CustomPickerOptional(
                             title: "Selecione o time",
@@ -64,9 +70,15 @@ struct CriarPartida: View {
                         )
                     }
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Categoria")
-                            .font(FontesApp.footnote)
-                            .foregroundStyle(Color.textSecondary)
+                        HStack {
+                            Text("Categoria")
+                                .font(AppFonts.subheadlineMedium)
+                                .foregroundStyle(Color.textSecondary)
+                            
+                            if selectedCategory == nil {
+                                RequiredFieldWarning()
+                            }
+                        }
 
                         CustomPicker(
                             title: "Selecione uma categoria",
@@ -77,9 +89,15 @@ struct CriarPartida: View {
                         .opacity(selectedTeam == nil ? 0.6 : 1.0)
                     }
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Divisão")
-                            .font(FontesApp.footnote)
-                            .foregroundStyle(Color.textSecondary)
+                        HStack {
+                            Text("Divisão")
+                                .font(AppFonts.subheadlineMedium)
+                                .foregroundStyle(Color.textSecondary)
+                            
+                            if selectedDivision == nil {
+                                RequiredFieldWarning()
+                            }
+                        }
 
                         CustomPickerOptional(
                             title: (selectedCategory != nil && filteredDivisions.isEmpty)
@@ -94,9 +112,15 @@ struct CriarPartida: View {
                         .opacity(selectedCategory == nil || filteredDivisions.isEmpty ? 0.6 : 1.0)
                     }
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Nome do adversário")
-                            .font(FontesApp.footnote)
-                            .foregroundStyle(Color.textSecondary)
+                        HStack {
+                            Text("Nome do adversário")
+                                .font(AppFonts.subheadlineMedium)
+                                .foregroundStyle(Color.textSecondary)
+                            
+                            if opponent.trimmingCharacters(in: .whitespacesAndNewlines) == "" {
+                                RequiredFieldWarning()
+                            }
+                        }
 
                         TextField("Digite aqui o nome adversário", text: $opponent)
                             .padding()
@@ -106,9 +130,15 @@ struct CriarPartida: View {
                             .clipShape(RoundedRectangle(cornerRadius: 12))
                     }
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Nome do campeonato")
-                            .font(FontesApp.footnote)
-                            .foregroundStyle(Color.textSecondary)
+                        HStack {
+                            Text("Nome do campeonato")
+                                .font(AppFonts.subheadlineMedium)
+                                .foregroundStyle(Color.textSecondary)
+                            
+                            if championsShip.trimmingCharacters(in: .whitespacesAndNewlines) == "" {
+                                RequiredFieldWarning()
+                            }
+                        }
 
                         TextField("Digite aqui o nome campeonato", text: $championsShip)
                             .padding()
@@ -119,11 +149,12 @@ struct CriarPartida: View {
                     }
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Data da partida")
-                            .font(FontesApp.footnote)
+                            .font(AppFonts.subheadlineMedium)
                             .foregroundStyle(Color.textSecondary)
                         HStack {
                             DatePicker("Data", selection: $selectedDate, displayedComponents: .date)
                                 .labelsHidden()
+                                .environment(\.locale, Locale(identifier: "pt-BR"))
                             Spacer()
                         }
                     }
@@ -228,10 +259,11 @@ struct CriarPartida: View {
             }
         }
         .presentationBackground(Color.background)
+        .scrollDismissesKeyboard(.interactively)
     }
 }
 
 #Preview {
-    CriarPartida()
+    CreateMatch()
         .modelContainer(previewContainer)
 }

@@ -27,33 +27,33 @@ struct TeamsViewModelUnitTest {
         let context = container.mainContext
         let viewModel = TeamsViewModel()
 
-        // Critério padrão deve iniciar em .maisRecente
-        #expect(viewModel.ordemSelecionada == .maisRecente)
+        // Critério padrão deve iniciar em .mostRecent
+        #expect(viewModel.selectedOrder == .mostRecent)
 
-        let timeAntigo = Team(teamName: "Time Antigo", teamDivision: [])
-        let timeMedio = Team(teamName: "Time Médio", teamDivision: [])
-        let timeRecente = Team(teamName: "Time Recente", teamDivision: [])
+        let oldTeam = Team(teamName: "Time Antigo", teamDivision: [])
+        let mediumTeam = Team(teamName: "Time Médio", teamDivision: [])
+        let recentTeam = Team(teamName: "Time Recente", teamDivision: [])
 
-        timeAntigo.dataCriacao = Date(timeIntervalSince1970: 1_796_700_000)
-        timeMedio.dataCriacao = Date(timeIntervalSince1970: 1_796_800_000)
-        timeRecente.dataCriacao = Date(timeIntervalSince1970: 1_796_900_000)
+        oldTeam.criationDate = Date(timeIntervalSince1970: 1_796_700_000)
+        mediumTeam.criationDate = Date(timeIntervalSince1970: 1_796_800_000)
+        recentTeam.criationDate = Date(timeIntervalSince1970: 1_796_900_000)
 
-        context.insert(timeAntigo)
-        context.insert(timeMedio)
-        context.insert(timeRecente)
+        context.insert(oldTeam)
+        context.insert(mediumTeam)
+        context.insert(recentTeam)
         try context.save()
 
-        let listaOriginal = [timeMedio, timeAntigo, timeRecente]
+        let originalList = [mediumTeam, oldTeam, recentTeam]
 
-        // 1. Mais recente primeiro (.maisRecente)
-        viewModel.ordemSelecionada = .maisRecente
-        let maisRecentes = viewModel.ordenar(listaOriginal)
-        #expect(maisRecentes.map(\.teamName) == ["Time Recente", "Time Médio", "Time Antigo"])
+        // 1. Mais recente primeiro (.mostRecent)
+        viewModel.selectedOrder = .mostRecent
+        let mostRecents = viewModel.sort(originalList)
+        #expect(mostRecents.map(\.teamName) == ["Time Recente", "Time Médio", "Time Antigo"])
 
-        // 2. Mais antiga primeiro (.maisAntiga)
-        viewModel.ordemSelecionada = .maisAntiga
-        let maisAntigas = viewModel.ordenar(listaOriginal)
-        #expect(maisAntigas.map(\.teamName) == ["Time Antigo", "Time Médio", "Time Recente"])
+        // 2. Mais antiga primeiro (.oldest)
+        viewModel.selectedOrder = .oldest
+        let oldests = viewModel.sort(originalList)
+        #expect(oldests.map(\.teamName) == ["Time Antigo", "Time Médio", "Time Recente"])
     }
 
     @Test func testOrdenarAlfabetica() throws {
@@ -62,27 +62,27 @@ struct TeamsViewModelUnitTest {
         let viewModel = TeamsViewModel()
 
         // Lista vazia deve retornar array vazio sem erros
-        #expect(viewModel.ordenar([]).isEmpty)
+        #expect(viewModel.sort([]).isEmpty)
 
-        let timeZ = Team(teamName: "Zebras", teamDivision: [])
-        let timeA = Team(teamName: "Alpha", teamDivision: [])
-        let timeK = Team(teamName: "Kapiva", teamDivision: [])
+        let teamZ = Team(teamName: "Zebras", teamDivision: [])
+        let teamA = Team(teamName: "Alpha", teamDivision: [])
+        let teamK = Team(teamName: "Kapiva", teamDivision: [])
 
-        context.insert(timeZ)
-        context.insert(timeA)
-        context.insert(timeK)
+        context.insert(teamZ)
+        context.insert(teamA)
+        context.insert(teamK)
         try context.save()
 
-        let listaOriginal = [timeZ, timeA, timeK]
+        let originalList = [teamZ, teamA, teamK]
 
-        // 1. Ordem alfabética A -> Z (.alfabeticaAZ)
-        viewModel.ordemSelecionada = .alfabeticaAZ
-        let ordemAZ = viewModel.ordenar(listaOriginal)
-        #expect(ordemAZ.map(\.teamName) == ["Alpha", "Kapiva", "Zebras"])
+        // 1. Ordem alfabética A -> Z (.alphabeticalAZ)
+        viewModel.selectedOrder = .alphabeticalAZ
+        let orderAZ = viewModel.sort(originalList)
+        #expect(orderAZ.map(\.teamName) == ["Alpha", "Kapiva", "Zebras"])
 
-        // 2. Ordem alfabética Z -> A (.alfabeticaZA)
-        viewModel.ordemSelecionada = .alfabeticaZA
-        let ordemZA = viewModel.ordenar(listaOriginal)
-        #expect(ordemZA.map(\.teamName) == ["Zebras", "Kapiva", "Alpha"])
+        // 2. Ordem alfabética Z -> A (.alphabeticalZA)
+        viewModel.selectedOrder = .alphabeticalZA
+        let orderZA = viewModel.sort(originalList)
+        #expect(orderZA.map(\.teamName) == ["Zebras", "Kapiva", "Alpha"])
     }
 }
