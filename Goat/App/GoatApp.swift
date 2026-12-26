@@ -43,6 +43,7 @@ struct MyApp: App {
                     ContentView()
                         .tipImageStyle(.primary)
                         .transition(.opacity)
+                        .dismissKeyboardOnTap()
                 }
             }
         }

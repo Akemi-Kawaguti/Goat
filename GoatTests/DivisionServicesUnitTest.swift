@@ -30,7 +30,7 @@ struct DivisionServicesUnitTest {
         let division = Division(name: .sub15, category: .male)
         context.insert(division)
 
-        let novoAtleta = Athlete(
+        let newAthlete = Athlete(
             athleteName: "Zeca Brito",
             birthDate: .now,
             shirtNumber: 23,
@@ -38,13 +38,13 @@ struct DivisionServicesUnitTest {
             division: division
         )
 
-        divisionServices.addAthlete(athlete: novoAtleta, in: context)
+        divisionServices.addAthlete(athlete: newAthlete, in: context)
         try context.save()
 
-        let atletasSalvos = try context.fetch(FetchDescriptor<Athlete>())
-        #expect(atletasSalvos.count == 1)
-        #expect(atletasSalvos.contains {
-            $0.athleteid == novoAtleta.athleteid &&
+        let savedAthletes = try context.fetch(FetchDescriptor<Athlete>())
+        #expect(savedAthletes.count == 1)
+        #expect(savedAthletes.contains {
+            $0.athleteid == newAthlete.athleteid &&
             $0.athleteName == "Zeca Brito" &&
             $0.division.id == division.id
         })
@@ -54,13 +54,13 @@ struct DivisionServicesUnitTest {
         let container = try makeContainer()
         let context = container.mainContext
 
-        let divisaoExistente = Division(name: .sub15, category: .male)
-        let divisaoReferencia = Division(name: .sub18, category: .male)
-        context.insert(divisaoExistente)
+        let existingDivision = Division(name: .sub15, category: .male)
+        let referenceDivision = Division(name: .sub18, category: .male)
+        context.insert(existingDivision)
 
-        divisionServices.updateDivision(division: divisaoExistente, to: divisaoReferencia)
+        divisionServices.updateDivision(division: existingDivision, to: referenceDivision)
         try context.save()
 
-        #expect(divisaoExistente.name == .sub18)
+        #expect(existingDivision.name == .sub18)
     }
 }

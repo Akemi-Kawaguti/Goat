@@ -63,15 +63,15 @@ struct CanvasViewModelUnitTest {
         viewModel.addToken(.pointGuard)
         viewModel.addToken(.center)
 
-        let tokenParaRemover = try #require(viewModel.tokens.first)
-        let tokenRestante = try #require(viewModel.tokens.last)
+        let tokenToRemove = try #require(viewModel.tokens.first)
+        let remainingToken = try #require(viewModel.tokens.last)
 
         viewModel.setTrashOpen(true)
-        viewModel.deleteToken(tokenParaRemover)
+        viewModel.deleteToken(tokenToRemove)
 
         #expect(viewModel.tokens.count == 1)
-        #expect(!viewModel.tokens.contains { $0.id == tokenParaRemover.id })
-        #expect(viewModel.tokens.contains { $0.id == tokenRestante.id })
+        #expect(!viewModel.tokens.contains { $0.id == tokenToRemove.id })
+        #expect(viewModel.tokens.contains { $0.id == remainingToken.id })
         #expect(!viewModel.isTrashOpen)
     }
 

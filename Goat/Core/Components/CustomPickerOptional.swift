@@ -53,7 +53,7 @@ struct CustomPickerOptional<T: Hashable>: View {
         } label: {
             HStack {
                 Text(selection.map { label($0) } ?? title)
-                    .font(FontesApp.body)
+                    .font(AppFonts.body)
                     .foregroundStyle(Color.textPrimary)
                 
                 Spacer()

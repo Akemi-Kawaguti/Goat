@@ -46,14 +46,14 @@ struct TeamsScreen: View {
     /// Grade de quatro colunas na largura regular e duas na compacta.
     private var columns: [GridItem] {
         GridScreen.gridScreen(
-            colunasIPad: 4,
-            colunasIPhone: 2,
-            espacamento: isIPadLayout ? 24 : 12,
+            iPadColumns: 4,
+            iPhoneColumns: 2,
+            spacing: isIPadLayout ? 24 : 12,
             horizontalSizeClass: horizontalSizeClass
         )
     }
     
-    @State private var mostrarAddTeamSheet = false
+    @State private var showAddTeamSheet = false
     
     @Environment(\.modelContext) private var modelContext
     @State private var teamToDelete: Team?
@@ -70,7 +70,7 @@ struct TeamsScreen: View {
                 VStack{
                     HStack{
                         Text("Times")
-                            .font(isIPadLayout ? FontesApp.largeTitle : FontesApp.title1)
+                            .font(isIPadLayout ? AppFonts.largeTitle : AppFonts.title1)
                             .foregroundStyle(.textPrimary)
                         
                         Spacer()
@@ -79,21 +79,21 @@ struct TeamsScreen: View {
                         Menu {
                             // Submenu de data de criacao
                             Menu("Data de criação") {
-                                Button(action: { viewModel.ordemSelecionada = .maisRecente }) {
-                                    Label("Mais recente", systemImage: viewModel.ordemSelecionada == .maisRecente ? "checkmark" : "")
+                                Button(action: { viewModel.selectedOrder = .mostRecent }) {
+                                    Label("Mais recente", systemImage: viewModel.selectedOrder == .mostRecent ? "checkmark" : "")
                                 }
-                                Button(action: { viewModel.ordemSelecionada = .maisAntiga }) {
-                                    Label("Mais antiga", systemImage: viewModel.ordemSelecionada == .maisAntiga ? "checkmark" : "")
+                                Button(action: { viewModel.selectedOrder = .oldest }) {
+                                    Label("Mais antiga", systemImage: viewModel.selectedOrder == .oldest ? "checkmark" : "")
                                 }
                             }
                             
                             // submenu de ordem alfabetica
                             Menu("Ordem alfabética") {
-                                Button(action: { viewModel.ordemSelecionada = .alfabeticaAZ }) {
-                                    Label("De A a Z", systemImage: viewModel.ordemSelecionada == .alfabeticaAZ ? "checkmark" : "")
+                                Button(action: { viewModel.selectedOrder = .alphabeticalAZ }) {
+                                    Label("De A a Z", systemImage: viewModel.selectedOrder == .alphabeticalAZ ? "checkmark" : "")
                                 }
-                                Button(action: { viewModel.ordemSelecionada = .alfabeticaZA }) {
-                                    Label("De Z a A", systemImage: viewModel.ordemSelecionada == .alfabeticaZA ? "checkmark" : "")
+                                Button(action: { viewModel.selectedOrder = .alphabeticalZA }) {
+                                    Label("De Z a A", systemImage: viewModel.selectedOrder == .alphabeticalZA ? "checkmark" : "")
                                 }
                             }
                         } label: {
@@ -101,7 +101,7 @@ struct TeamsScreen: View {
                         }
                         .accessibilityLabel("Ordenar times")
                         .popoverTip(tips.currentTip as? TeamsOrderTip)
-                        .onChange(of: viewModel.ordemSelecionada) {
+                        .onChange(of: viewModel.selectedOrder) {
                             (tips.currentTip as? TeamsOrderTip)?.invalidate(reason: .actionPerformed)
                         }
                         
@@ -109,7 +109,7 @@ struct TeamsScreen: View {
                             textButton: "Adicionar time",
                             action: {
                                 (tips.currentTip as? TeamsButtonTip)?.invalidate(reason: .actionPerformed)
-                                mostrarAddTeamSheet = true
+                                showAddTeamSheet = true
                             },
                             iconeButton: "plus"
                         )
@@ -134,7 +134,7 @@ struct TeamsScreen: View {
                     } else {
                         ScrollView {
                             LazyVGrid(columns: columns, spacing: isIPadLayout ? 24 : 12) {
-                                ForEach(viewModel.ordenar(teams)) { team in
+                                ForEach(viewModel.sort(teams)) { team in
                                     NavigationLink(value: team ){
                                         TeamCard(team: team)
                                             .contextMenu {
@@ -162,7 +162,7 @@ struct TeamsScreen: View {
                     }
                 }
             }
-            .sheet(isPresented: $mostrarAddTeamSheet) {
+            .sheet(isPresented: $showAddTeamSheet) {
                 AddTeamSheet { message in
                     toastMessage = message
                 }

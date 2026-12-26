@@ -33,7 +33,7 @@ struct TableAthleteViewModelUnitTest {
 
         let division = Division(name: .sub15, category: .male)
         let team = Team(teamName: "Kapiva Basquete", teamDivision: [division])
-        let atleta1 = Athlete(
+        let athlete1 = Athlete(
             athleteName: "Zeca Brito",
             birthDate: .now,
             shirtNumber: 23,
@@ -41,7 +41,7 @@ struct TableAthleteViewModelUnitTest {
             division: division,
             team: team
         )
-        let atleta2 = Athlete(
+        let athlete2 = Athlete(
             athleteName: "Lucas Santos",
             birthDate: .now,
             shirtNumber: 7,
@@ -49,7 +49,7 @@ struct TableAthleteViewModelUnitTest {
             division: division,
             team: team
         )
-        let partida1 = Matches(
+        let match1 = Matches(
             team: team,
             opponentTeam: "Raptors",
             championship: "Copa Estadual",
@@ -57,7 +57,7 @@ struct TableAthleteViewModelUnitTest {
             division: division,
             status: .closed
         )
-        let partida2 = Matches(
+        let match2 = Matches(
             team: team,
             opponentTeam: "Falcões",
             championship: "Copa Estadual",
@@ -68,44 +68,44 @@ struct TableAthleteViewModelUnitTest {
 
         context.insert(division)
         context.insert(team)
-        context.insert(atleta1)
-        context.insert(atleta2)
-        context.insert(partida1)
-        context.insert(partida2)
+        context.insert(athlete1)
+        context.insert(athlete2)
+        context.insert(match1)
+        context.insert(match2)
 
-        let statsAtleta1Jogo1 = AthleteMatches(
-            athlete: atleta1,
-            matches: partida1,
+        let statsAthlete1Game1 = AthleteMatches(
+            athlete: athlete1,
+            matches: match1,
             skills: [.points: 20, .rebounds: 10, .assists: 4]
         )
-        let statsAtleta1Jogo2 = AthleteMatches(
-            athlete: atleta1,
-            matches: partida2,
+        let statsAthlete1Game2 = AthleteMatches(
+            athlete: athlete1,
+            matches: match2,
             skills: [.points: 30, .rebounds: 6, .assists: 8]
         )
-        let statsAtleta2Jogo1 = AthleteMatches(
-            athlete: atleta2,
-            matches: partida1,
+        let statsAthlete2Game1 = AthleteMatches(
+            athlete: athlete2,
+            matches: match1,
             skills: [.points: 15, .block: 3]
         )
 
-        context.insert(statsAtleta1Jogo1)
-        context.insert(statsAtleta1Jogo2)
-        context.insert(statsAtleta2Jogo1)
+        context.insert(statsAthlete1Game1)
+        context.insert(statsAthlete1Game2)
+        context.insert(statsAthlete2Game1)
         try context.save()
 
-        let resultado = viewModel.calculateStatistics(
-            athleteMatches: [statsAtleta1Jogo1, statsAtleta1Jogo2, statsAtleta2Jogo1]
+        let result = viewModel.calculateStatistics(
+            athleteMatches: [statsAthlete1Game1, statsAthlete1Game2, statsAthlete2Game1]
         )
 
         // Médias do atleta 1 em 2 partidas: (20+30)/2 = 25, (10+6)/2 = 8, (4+8)/2 = 6
-        #expect(resultado[atleta1.athleteid]?[.points] == 25.0)
-        #expect(resultado[atleta1.athleteid]?[.rebounds] == 8.0)
-        #expect(resultado[atleta1.athleteid]?[.assists] == 6.0)
+        #expect(result[athlete1.athleteid]?[.points] == 25.0)
+        #expect(result[athlete1.athleteid]?[.rebounds] == 8.0)
+        #expect(result[athlete1.athleteid]?[.assists] == 6.0)
 
         // Médias do atleta 2 em 1 partida: 15 e 3
-        #expect(resultado[atleta2.athleteid]?[.points] == 15.0)
-        #expect(resultado[atleta2.athleteid]?[.block] == 3.0)
+        #expect(result[athlete2.athleteid]?[.points] == 15.0)
+        #expect(result[athlete2.athleteid]?[.block] == 3.0)
     }
 
     @Test func testFilteredAthletes() throws {
@@ -114,34 +114,34 @@ struct TableAthleteViewModelUnitTest {
 
         let sub15 = Division(name: .sub15, category: .male)
         let sub18 = Division(name: .sub18, category: .male)
-        let sub20Vazia = Division(name: .sub20, category: .male)
+        let emptySub20 = Division(name: .sub20, category: .male)
 
-        let atleta1 = Athlete(athleteName: "Zeca", birthDate: .now, shirtNumber: 23, athletePosition: .shootingGuard, division: sub15)
-        let atleta2 = Athlete(athleteName: "Lucas", birthDate: .now, shirtNumber: 7, athletePosition: .smallForward, division: sub15)
-        let atleta3 = Athlete(athleteName: "Pedro", birthDate: .now, shirtNumber: 15, athletePosition: .center, division: sub18)
+        let athlete1 = Athlete(athleteName: "Zeca", birthDate: .now, shirtNumber: 23, athletePosition: .shootingGuard, division: sub15)
+        let athlete2 = Athlete(athleteName: "Lucas", birthDate: .now, shirtNumber: 7, athletePosition: .smallForward, division: sub15)
+        let athlete3 = Athlete(athleteName: "Pedro", birthDate: .now, shirtNumber: 15, athletePosition: .center, division: sub18)
 
         context.insert(sub15)
         context.insert(sub18)
-        context.insert(sub20Vazia)
-        context.insert(atleta1)
-        context.insert(atleta2)
-        context.insert(atleta3)
+        context.insert(emptySub20)
+        context.insert(athlete1)
+        context.insert(athlete2)
+        context.insert(athlete3)
         try context.save()
 
-        let todos = [atleta1, atleta2, atleta3]
+        let all = [athlete1, athlete2, athlete3]
 
         // Sem divisão selecionada (nil): retorna todos os atletas
-        let semFiltro = viewModel.filteredAthletes(athletes: todos, division: nil)
-        #expect(semFiltro.count == 3)
+        let noFilter = viewModel.filteredAthletes(athletes: all, division: nil)
+        #expect(noFilter.count == 3)
 
         // Filtrando pela Sub-15: retorna apenas os 2 atletas correspondentes
-        let filtradosSub15 = viewModel.filteredAthletes(athletes: todos, division: sub15)
-        #expect(filtradosSub15.count == 2)
-        #expect(filtradosSub15.allSatisfy { $0.division.id == sub15.id })
+        let filteredSub15 = viewModel.filteredAthletes(athletes: all, division: sub15)
+        #expect(filteredSub15.count == 2)
+        #expect(filteredSub15.allSatisfy { $0.division.id == sub15.id })
 
         // Filtrando por divisão sem atletas: retorna lista vazia
-        let filtradosSub20 = viewModel.filteredAthletes(athletes: todos, division: sub20Vazia)
-        #expect(filtradosSub20.isEmpty)
+        let filteredSub20 = viewModel.filteredAthletes(athletes: all, division: emptySub20)
+        #expect(filteredSub20.isEmpty)
     }
 
     @Test func testSortedAthletesAndTieBreaker() throws {
@@ -152,16 +152,16 @@ struct TableAthleteViewModelUnitTest {
         let bruno = Athlete(athleteName: "Bruno", birthDate: .now, shirtNumber: 8, athletePosition: .pointGuard, division: division)
         let ana = Athlete(athleteName: "Ana", birthDate: .now, shirtNumber: 10, athletePosition: .shootingGuard, division: division)
         let carlos = Athlete(athleteName: "Carlos", birthDate: .now, shirtNumber: 15, athletePosition: .center, division: division)
-        let diegoSemStats = Athlete(athleteName: "Diego", birthDate: .now, shirtNumber: 4, athletePosition: .smallForward, division: division)
+        let diegoNoStats = Athlete(athleteName: "Diego", birthDate: .now, shirtNumber: 4, athletePosition: .smallForward, division: division)
 
         context.insert(division)
         context.insert(bruno)
         context.insert(ana)
         context.insert(carlos)
-        context.insert(diegoSemStats)
+        context.insert(diegoNoStats)
         try context.save()
 
-        let atletas = [bruno, ana, carlos, diegoSemStats]
+        let athletes = [bruno, ana, carlos, diegoNoStats]
 
         // Ana e Bruno empatam com 20.0 pontos; Carlos tem 30.0; Diego não tem registro (assume 0.0)
         let statistics: [UUID: [Skills: Double]] = [
@@ -172,7 +172,7 @@ struct TableAthleteViewModelUnitTest {
 
         // 1. Decrescente com desempate A -> Z
         let descAZ = viewModel.sortedAthletes(
-            atletas,
+            athletes,
             statistics: statistics,
             metric: .points,
             order: .descending,
@@ -182,7 +182,7 @@ struct TableAthleteViewModelUnitTest {
 
         // 2. Decrescente com desempate Z -> A
         let descZA = viewModel.sortedAthletes(
-            atletas,
+            athletes,
             statistics: statistics,
             metric: .points,
             order: .descending,
@@ -192,7 +192,7 @@ struct TableAthleteViewModelUnitTest {
 
         // 3. Crescente com desempate A -> Z
         let ascAZ = viewModel.sortedAthletes(
-            atletas,
+            athletes,
             statistics: statistics,
             metric: .points,
             order: .ascending,
@@ -206,22 +206,22 @@ struct TableAthleteViewModelUnitTest {
         let context = container.mainContext
 
         let division = Division(name: .sub15, category: .male)
-        let atleta = Athlete(athleteName: "Zeca", birthDate: .now, shirtNumber: 23, athletePosition: .shootingGuard, division: division)
-        let atletaSemRegistro = Athlete(athleteName: "Novo", birthDate: .now, shirtNumber: 9, athletePosition: .center, division: division)
+        let athlete = Athlete(athleteName: "Zeca", birthDate: .now, shirtNumber: 23, athletePosition: .shootingGuard, division: division)
+        let unregisteredAthlete = Athlete(athleteName: "Novo", birthDate: .now, shirtNumber: 9, athletePosition: .center, division: division)
 
         context.insert(division)
-        context.insert(atleta)
-        context.insert(atletaSemRegistro)
+        context.insert(athlete)
+        context.insert(unregisteredAthlete)
         try context.save()
 
         let statistics: [UUID: [Skills: Double]] = [
-            atleta.athleteid: [.points: 12.5, .rebounds: 8.36]
+            athlete.athleteid: [.points: 12.5, .rebounds: 8.36]
         ]
 
-        #expect(viewModel.formattedValue(for: atleta, skill: .points, in: statistics) == "12.5")
-        #expect(viewModel.formattedValue(for: atleta, skill: .rebounds, in: statistics) == "8.4")
-        #expect(viewModel.formattedValue(for: atleta, skill: .assists, in: statistics) == "0.0")
-        #expect(viewModel.formattedValue(for: atletaSemRegistro, skill: .points, in: statistics) == "0.0")
+        #expect(viewModel.formattedValue(for: athlete, skill: .points, in: statistics) == "12.5")
+        #expect(viewModel.formattedValue(for: athlete, skill: .rebounds, in: statistics) == "8.4")
+        #expect(viewModel.formattedValue(for: athlete, skill: .assists, in: statistics) == "0.0")
+        #expect(viewModel.formattedValue(for: unregisteredAthlete, skill: .points, in: statistics) == "0.0")
     }
 
     @Test func testTableHeight() {

@@ -91,7 +91,7 @@ struct ComponentButton: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
             }
-            .font(FontesApp.headline)
+            .font(AppFonts.headline)
             .fontWeight(.medium)
             .padding(.horizontal, 12)
             .frame(maxWidth: .infinity)

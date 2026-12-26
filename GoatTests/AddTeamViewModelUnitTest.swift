@@ -44,8 +44,8 @@ struct AddTeamViewModelUnitTest {
 
         // 1. Tentativa inválida não deve salvar no contexto
         viewModel.teamName = "   "
-        let salvouInvalido = viewModel.save(context: context)
-        #expect(!salvouInvalido)
+        let savedInvalid = viewModel.save(context: context)
+        #expect(!savedInvalid)
         #expect(try context.fetch(FetchDescriptor<Team>()).isEmpty)
 
         // 2. Salvamento válido aplicando trim no nome e preservando a foto
@@ -53,15 +53,15 @@ struct AddTeamViewModelUnitTest {
         viewModel.teamName = "  Kapiva Basquete \n "
         viewModel.teamPhoto = logoBytes
 
-        let salvouValido = viewModel.save(context: context)
-        #expect(salvouValido)
+        let savedValid = viewModel.save(context: context)
+        #expect(savedValid)
 
-        let times = try context.fetch(FetchDescriptor<Team>())
-        #expect(times.count == 1)
+        let teams = try context.fetch(FetchDescriptor<Team>())
+        #expect(teams.count == 1)
 
-        let timeSalvo = try #require(times.first)
-        #expect(timeSalvo.teamName == "Kapiva Basquete")
-        #expect(timeSalvo.teamPhoto == logoBytes)
-        #expect(timeSalvo.teamDivision.isEmpty)
+        let savedTeam = try #require(teams.first)
+        #expect(savedTeam.teamName == "Kapiva Basquete")
+        #expect(savedTeam.teamPhoto == logoBytes)
+        #expect(savedTeam.teamDivision.isEmpty)
     }
 }

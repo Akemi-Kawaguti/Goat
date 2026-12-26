@@ -187,14 +187,14 @@ struct MatchesServiceUnitTest {
         let context = container.mainContext
 
         let division = Division(name: .sub15, category: .male)
-        let teamInicial = Team(teamName: "Kapiva Basquete", teamDivision: [division])
-        let novoTeam = Team(teamName: "USPA Basquete", teamDivision: [division])
+        let initialTeam = Team(teamName: "Kapiva Basquete", teamDivision: [division])
+        let newTeam = Team(teamName: "USPA Basquete", teamDivision: [division])
         context.insert(division)
-        context.insert(teamInicial)
-        context.insert(novoTeam)
+        context.insert(initialTeam)
+        context.insert(newTeam)
 
         matchesService.createMatch(
-            team: teamInicial,
+            team: initialTeam,
             opponentTeam: "Raptors",
             championship: "Copa Estadual",
             date: .now,
@@ -207,10 +207,10 @@ struct MatchesServiceUnitTest {
         let match = try #require(try context.fetch(FetchDescriptor<Matches>()).first)
 
         // 2. Act
-        matchesService.updateTeam(in: match, to: novoTeam)
+        matchesService.updateTeam(in: match, to: newTeam)
 
         // 3. Assert
-        #expect(match.team?.id == novoTeam.id)
+        #expect(match.team?.id == newTeam.id)
         #expect(match.team?.teamName == "USPA Basquete")
     }
 
@@ -224,14 +224,14 @@ struct MatchesServiceUnitTest {
         context.insert(division)
         context.insert(team)
 
-        let dataInicial = Date(timeIntervalSince1970: 1_796_700_000)
-        let novaData = Date(timeIntervalSince1970: 1_797_304_800)
+        let startDate = Date(timeIntervalSince1970: 1_796_700_000)
+        let newDate = Date(timeIntervalSince1970: 1_797_304_800)
 
         matchesService.createMatch(
             team: team,
             opponentTeam: "Raptors",
             championship: "Copa Estadual",
-            date: dataInicial,
+            date: startDate,
             division: division,
             status: .future,
             in: context
@@ -241,10 +241,10 @@ struct MatchesServiceUnitTest {
         let match = try #require(try context.fetch(FetchDescriptor<Matches>()).first)
 
         // 2. Act
-        matchesService.updateDate(in: match, to: novaData)
+        matchesService.updateDate(in: match, to: newDate)
 
         // 3. Assert
-        #expect(match.date == novaData)
+        #expect(match.date == newDate)
     }
 
     @Test func testUpdateDivision() throws {
@@ -319,34 +319,34 @@ struct MatchesServiceUnitTest {
         )
         try context.save()
 
-        let todasPartidas = try context.fetch(FetchDescriptor<Matches>())
-        let partidaRaptors = try #require(todasPartidas.first { $0.opponentTeam == "Raptors" })
-        let partidaFalcoes = try #require(todasPartidas.first { $0.opponentTeam == "Falcões" })
+        let allMatches = try context.fetch(FetchDescriptor<Matches>())
+        let raptorsGame = try #require(allMatches.first { $0.opponentTeam == "Raptors" })
+        let falconsMatch = try #require(allMatches.first { $0.opponentTeam == "Falcões" })
 
-        let statsRaptors = AthleteMatches(athlete: athlete, matches: partidaRaptors)
-        let statsFalcoes = AthleteMatches(athlete: athlete, matches: partidaFalcoes)
-        context.insert(statsRaptors)
-        context.insert(statsFalcoes)
+        let raptorsStats = AthleteMatches(athlete: athlete, matches: raptorsGame)
+        let falconsStats = AthleteMatches(athlete: athlete, matches: falconsMatch)
+        context.insert(raptorsStats)
+        context.insert(falconsStats)
         try context.save()
 
         // Guarda os IDs antes da exclusão no SwiftData
-        let partidaRaptorsID = partidaRaptors.id
-        let partidaFalcoesID = partidaFalcoes.id
+        let raptorsMatchID = raptorsGame.id
+        let falconsMatchID = falconsMatch.id
 
         // 2. Act: remove apenas a partida contra os Raptors
-        matchesService.deleteMatch(partidaRaptors, in: context)
+        matchesService.deleteMatch(raptorsGame, in: context)
         try context.save()
 
         // 3. Assert: a partida deletada e seu AthleteMatches devem sumir; a outra partida e suas estatísticas permanecem
-        let partidasRestantes = try context.fetch(FetchDescriptor<Matches>())
-        let statsRestantes = try context.fetch(FetchDescriptor<AthleteMatches>())
+        let remainingMatches = try context.fetch(FetchDescriptor<Matches>())
+        let remainingStats = try context.fetch(FetchDescriptor<AthleteMatches>())
 
-        #expect(partidasRestantes.count == 1)
-        #expect(!partidasRestantes.contains { $0.id == partidaRaptorsID })
-        #expect(partidasRestantes.contains { $0.id == partidaFalcoesID })
+        #expect(remainingMatches.count == 1)
+        #expect(!remainingMatches.contains { $0.id == raptorsMatchID })
+        #expect(remainingMatches.contains { $0.id == falconsMatchID })
 
-        #expect(statsRestantes.count == 1)
-        #expect(!statsRestantes.contains { $0.matches.id == partidaRaptorsID })
-        #expect(statsRestantes.contains { $0.matches.id == partidaFalcoesID })
+        #expect(remainingStats.count == 1)
+        #expect(!remainingStats.contains { $0.matches.id == raptorsMatchID })
+        #expect(remainingStats.contains { $0.matches.id == falconsMatchID })
     }
 }

@@ -51,13 +51,13 @@ struct TeamCard: View {
                 
                 VStack(alignment: .leading, spacing: 4) {
                     Text(team.teamName)
-                        .font(isIPadLayout ? FontesApp.title2 : FontesApp.title3)
+                        .font(isIPadLayout ? AppFonts.title2 : AppFonts.title3)
                         .foregroundStyle(.textPrimary)
                         .lineLimit(1)
                         .minimumScaleFactor(0.85)
                     
                     Text("Ver divisões.")
-                        .font(FontesApp.subheadline)
+                        .font(AppFonts.subheadline)
                         .foregroundStyle(.textSecondary)
                         .lineLimit(1)
                 }

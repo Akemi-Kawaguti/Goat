@@ -82,20 +82,20 @@ struct SheetAddAthleteViewModelUnitTest {
         viewModel.birthDate = Date().addingTimeInterval(-60)
 
         // Textos não numéricos ou vazios
-        for invalido in ["", "abc", "10a", "12.5"] {
-            viewModel.shirtNumber = invalido
+        for invalid in ["", "abc", "10a", "12.5"] {
+            viewModel.shirtNumber = invalid
             #expect(!viewModel.canSave)
         }
 
         // Fora do intervalo permitido (0...99)
-        for foraDoIntervalo in ["-1", "-12", "100", "250"] {
-            viewModel.shirtNumber = foraDoIntervalo
+        for outsideTheInterval in ["-1", "-12", "100", "250"] {
+            viewModel.shirtNumber = outsideTheInterval
             #expect(!viewModel.canSave)
         }
 
         // Limites e valor intermediário válidos (0...99)
-        for valido in ["0", "23", "99"] {
-            viewModel.shirtNumber = valido
+        for valid in ["0", "23", "99"] {
+            viewModel.shirtNumber = valid
             #expect(viewModel.canSave)
         }
     }
@@ -135,8 +135,8 @@ struct SheetAddAthleteViewModelUnitTest {
         let viewModel = SheetAddAthleteViewModel()
 
         // 1. Tentativa de salvar com formulário inválido não deve persistir registros
-        let salvouInvalido = viewModel.save(context: context, team: team)
-        #expect(!salvouInvalido)
+        let savedInvalid = viewModel.save(context: context, team: team)
+        #expect(!savedInvalid)
         #expect(try context.fetch(FetchDescriptor<Athlete>()).isEmpty)
 
         // 2. Preenche formulário válido (com espaços extras nas bordas do nome e foto simulada)
@@ -151,21 +151,21 @@ struct SheetAddAthleteViewModelUnitTest {
         viewModel.athleteDivision = division
         viewModel.athletePhoto = photoBytes
 
-        let salvouValido = viewModel.save(context: context, team: team)
+        let savedValid = viewModel.save(context: context, team: team)
         try context.save()
 
-        #expect(salvouValido)
+        #expect(savedValid)
 
-        let atletas = try context.fetch(FetchDescriptor<Athlete>())
-        #expect(atletas.count == 1)
+        let athletes = try context.fetch(FetchDescriptor<Athlete>())
+        #expect(athletes.count == 1)
 
-        let atletaSalvo = try #require(atletas.first)
-        #expect(atletaSalvo.athleteName == "Zeca Brito")
-        #expect(atletaSalvo.birthDate == birthDate)
-        #expect(atletaSalvo.shirtNumber == 23)
-        #expect(atletaSalvo.athletePosition == .shootingGuard)
-        #expect(atletaSalvo.division.id == division.id)
-        #expect(atletaSalvo.team?.id == team.id)
-        #expect(atletaSalvo.athletePhoto == photoBytes)
+        let savedAthlete = try #require(athletes.first)
+        #expect(savedAthlete.athleteName == "Zeca Brito")
+        #expect(savedAthlete.birthDate == birthDate)
+        #expect(savedAthlete.shirtNumber == 23)
+        #expect(savedAthlete.athletePosition == .shootingGuard)
+        #expect(savedAthlete.division.id == division.id)
+        #expect(savedAthlete.team?.id == team.id)
+        #expect(savedAthlete.athletePhoto == photoBytes)
     }
 }

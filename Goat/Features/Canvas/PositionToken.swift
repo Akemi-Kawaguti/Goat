@@ -61,7 +61,7 @@ struct PositionToken: View {
 
     var body: some View {
         Text("\(canvasViewModel.definePositionAbreviation(to: position).uppercased())")
-            .font(isIpadLayout ? FontesApp.largeTitle : FontesApp.headline)
+            .font(isIpadLayout ? AppFonts.largeTitle : AppFonts.headline)
             .foregroundStyle(Color.white)
             .frame(width: tokenSize, height: tokenSize)
             .background(Color.black)
