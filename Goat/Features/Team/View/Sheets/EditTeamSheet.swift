@@ -43,8 +43,7 @@ struct EditTeamSheet: View {
                 VStack(alignment: .leading, spacing: isIPadLayout ? 32 : 24) {
 
                     // Seleção da foto do time
-                    HStack(spacing: 16) {
-
+                    field("Foto do time") {
                         PhotosPicker(
                             selection: $selectedPhoto,
                             matching: .images
@@ -73,22 +72,16 @@ struct EditTeamSheet: View {
                                 height: isIPadLayout ? 110 : 90
                             )
                             .clipShape(Circle())
+                            .overlay(alignment: .bottomTrailing) {
+                                Image(systemName: viewModel.teamPhoto == nil ? "plus" : "pencil")
+                                    .font(.system(size: 14, weight: .bold))
+                                    .foregroundStyle(.white)
+                                    .frame(width: 32, height: 32)
+                                    .background(Color.action, in: Circle())
+                            }
                         }
                         .buttonStyle(.plain)
-
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text(
-                                viewModel.teamPhoto == nil
-                                ? "Selecionar foto do time"
-                                : "Alterar foto do time"
-                            )
-                            .font(isIPadLayout ? .title3 : .subheadline)
-                            .fontWeight(.medium)
-
-                            Text("Escolha uma imagem para representar o time.")
-                                .font(isIPadLayout ? .subheadline : .caption)
-                                .foregroundStyle(.secondary)
-                        }
+                        .accessibilityLabel(viewModel.teamPhoto == nil ? "Selecionar foto do time" : "Alterar foto do time")
                     }
 
                     // Nome do time
@@ -139,7 +132,6 @@ struct EditTeamSheet: View {
             guard let selectedPhoto else { return }
             await viewModel.loadPhoto(from: selectedPhoto)
         }
-        .scrollDismissesKeyboard(.interactively)
     }
 
     /// Organiza o título acima do controle de entrada, alinhado à esquerda.
@@ -153,15 +145,9 @@ struct EditTeamSheet: View {
     ) -> some View {
 
         VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .top) {
-                Text(title)
-                    .font(AppFonts.subheadlineMedium)
-                    .foregroundStyle(.secondary)
-                
-                if viewModel.teamName.trimmingCharacters(in: .whitespacesAndNewlines) == "" {
-                    RequiredFieldWarning()
-                }
-            }
+            Text(title)
+                .font(FontesApp.caption)
+                .foregroundStyle(.secondary)
 
             content()
         }
